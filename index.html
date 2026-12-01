@@ -420,6 +420,45 @@ input,select,textarea{font-size:16px} /* prevent iOS zoom */
   .wrap{padding-bottom:18px}
 }
 
+/* ---- Tool Drill rework: schema cards, snippets, fill-in, matrix ---- */
+.card-title{margin:0 0 6px;font-size:1.1rem;overflow-wrap:anywhere}
+.sub{margin:0 0 10px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.schema-back{width:100%;min-height:44px;margin-bottom:10px}
+.schema{margin-top:4px}
+.schema-row{padding:6px 0;border-bottom:1px solid var(--line)}
+.schema-row:last-child{border-bottom:0;padding-bottom:0}
+.schema-row .k{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand2);margin-bottom:2px}
+.schema-row .v{font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.vs-item{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0 0;background:var(--bg);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.vs-item b{display:block;font-size:12px;margin-bottom:2px}
+.tool-card .schema{margin-top:6px}
+.toolsnip{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:11px;line-height:1.4}
+.fill-field{margin:0 0 12px}
+.fill-label{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand2);margin:0 0 6px}
+.fill-field .options{gap:6px}
+.fill-field .tool-opt{margin:0}
+.tool-fb .explainer .bd{white-space:normal}
+.tool-opt.selected{border-color:var(--brand2);background:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.dot.ph-prep{background:#1a5fd0}.dot.ph-det{background:#c99700}.dot.ph-an{background:#0f9d8f}.dot.ph-con{background:#d9661a}.dot.ph-rec{background:#0a9a52}
+.mx-section{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.mx-section:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.mx-h{font-size:13px;font-weight:700;margin:0 0 6px;overflow-wrap:anywhere}
+.mx-h .reads{color:var(--muted);font-weight:600}
+.mx-row{display:flex;align-items:flex-start;gap:6px;margin:4px 0}
+.mx-phase{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);flex:0 0 82px;padding-top:9px;line-height:1.2}
+.mx-chips{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 0;min-width:0}
+.chip{display:inline-block;padding:6px 10px;min-height:34px;border-radius:999px;font-size:12px;line-height:1.25;border:1px solid var(--line);background:var(--panel);color:var(--ink);overflow-wrap:anywhere;max-width:100%}
+button.chip{cursor:pointer}
+.chip.ph-prep{border-color:#1a5fd0;background:rgba(26,95,208,.14)}
+.chip.ph-det{border-color:#c99700;background:rgba(201,151,0,.16)}
+.chip.ph-an{border-color:#0f9d8f;background:rgba(15,157,143,.15)}
+.chip.ph-con{border-color:#d9661a;background:rgba(217,102,26,.15)}
+.chip.ph-rec{border-color:#0a9a52;background:rgba(10,154,82,.15)}
+.chip.extra{border-style:dashed}
+.schema .chip{padding:3px 9px;min-height:0;font-size:12px}
 </style>
 </head>
 <body>
@@ -18936,6 +18975,280 @@ const TOOL_BANK = {
     }
   ]
 };
+/* 7-field schema per tool. j=job r=reads h=how(active/passive · agent · signature/behavior) p=IR phases (P prep, D detection, A analysis, C containment, R recovery)
+   o=outputs k=clue words v=[[look-alike, separating detail, name-free tie-breaker clause]] e=evidence-first stem s=output snippet x=twins never used as distractors b=extra banned giveaway words */
+const TOOL_SCHEMA = {
+ "maltego":{g:"intel",j:"Map how domains, emails, people, and netblocks connect, as a visual graph.",r:"Public records and OSINT sources, pulled in by transforms",h:"Passive (public sources) · Agentless · Link analysis",p:"PA",o:"A graph of linked entities: domains, IPs, people, emails",k:["visual graph","link analysis","relationships","transforms"],
+  v:[["Recon-ng","Recon-ng is a modular command-line framework with no graph view; Maltego is graph-first.","gives you a visual graph of linked entities rather than a command-line module workflow"]],
+  e:"You have collected a domain, three employee emails, and an IP block, and now need a picture of how they all connect.",b:["graph"]},
+ "recon-ng":{g:"intel",j:"Run modular OSINT lookups from a command line and keep results in a workspace.",r:"OSINT sources (WHOIS, DNS, search and API data) through modules",h:"Passive (public sources) · Agentless · Scripted modules",p:"P",o:"Tables of hosts, contacts, and domains in a workspace database",k:["modules","workspace","CLI OSINT","marketplace install"],
+  v:[["Maltego","Maltego draws the relationship graph; Recon-ng is a terminal framework with no visual graph.","is driven by installable command-line modules and saved workspaces, with no graph view"]],
+  e:"You want to script repeatable public-source lookups in a terminal, add an extension for each data source, and keep everything in a named project.",b:["module","workspace"]},
+ "whois":{g:"intel",j:"Show who registered a domain or IP block, and when.",r:"Domain and IP registration records",h:"Passive query · Agentless · Lookup",p:"DA",o:"Registrar, registrant, creation and expiry dates, name servers, netblock owner",k:["registrar","registrant","ownership","creation date"],
+  v:[["AbuseIPDB","AbuseIPDB shows abuse reports from others; WHOIS shows who owns it and when it was registered.","returns ownership and registration dates, not abuse reports"],["GEO-IP","GEO-IP estimates physical location; WHOIS returns the registration record.","returns the registration record, not an estimated location"]],
+  e:"A phishing link points at a domain you have never seen. You need to know who registered it and whether it was created last week.",b:["registrar","registrant"]},
+ "abuseipdb":{g:"intel",j:"Check whether other organizations have already reported an IP for abuse.",r:"Community-submitted abuse reports for an IP",h:"Passive query · Agentless · Reputation lookup",p:"DA",o:"Abuse confidence score, report categories, report count, last-reported date",k:["reported for abuse","reputation of this IP","confidence score"],
+  v:[["WHOIS","WHOIS shows ownership; AbuseIPDB shows what others reported about the address.","shows what other organizations have reported about an address, not who owns it"],["VirusTotal","VirusTotal is mostly files, hashes, and URLs; AbuseIPDB is about reports on an IP.","is about community reports on an IP address, not file verdicts"]],
+  e:"A firewall log shows thousands of failed SSH logins from one address. You want to know whether anyone else has already flagged it.",b:["abuse","reputation"]},
+ "geo-ip":{g:"intel",j:"Place an IP address on a map.",r:"An IP address",h:"Passive lookup · Agentless · Database",p:"DA",o:"Country, city, ASN or ISP, approximate coordinates",k:["geolocation","impossible travel","source country"],
+  v:[["WHOIS","WHOIS shows the registered owner; GEO-IP shows where the address appears to be.","estimates where an address appears to be, not who registered it"],["AbuseIPDB","AbuseIPDB shows reports of abuse; GEO-IP shows location only.","estimates a location, not any abuse history"]],
+  e:"One account signed in from two addresses twenty minutes apart. You need to see where each of them appears to be.",b:["geolocation","location"]},
+ "nmap":{g:"host",j:"Discover live hosts, open ports, service versions, and operating systems.",r:"Live IP ranges: ports, services, and OS fingerprints",h:"Active · Agentless · Probe-based (NSE scripts add checks)",p:"PA",o:"A port table (PORT STATE SERVICE VERSION), OS guesses, and script output",k:["-sV / -sC / -O","NSE scripts","service and version detect","OS detect"],
+  v:[["Masscan","Masscan is faster across huge ranges but does no version, OS, or script checks.","identifies service versions and the OS and can run scripts, not just find open ports quickly"],["Angry IP Scanner","Angry IP Scanner is a simple GUI ping-and-port check; Nmap goes much deeper.","goes deep (versions, OS, scripts) rather than just listing which hosts answer"]],
+  e:"You must learn exactly which service and version is listening on each open port of one server, and what OS it runs.",b:["port scan","service version","version detection"],
+  s:`PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 8.9p1
+80/tcp   open  http    nginx 1.18.0
+3306/tcp open  mysql   MySQL 5.7.40
+Service Info: OS: Linux`},
+ "masscan":{g:"host",j:"Sweep huge IP ranges for a few open ports, very fast.",r:"Huge IP ranges, usually one or a few ports",h:"Active · Agentless · Asynchronous SYN sweep",p:"P",o:"A list of open ports per IP (no versions or OS)",k:["a /8 range","every host on 443 in minutes","first pass, then Nmap"],
+  v:[["Nmap","Nmap is deeper (versions, OS, scripts) but slower over a huge range.","is built for raw speed across a very large range and does no version, OS, or script checks"],["Angry IP Scanner","Angry IP Scanner is a small GUI for one subnet; Masscan is for internet-sized sweeps.","sweeps internet-sized ranges, not just one subnet"]],
+  e:"You must find every host in a very large address range that answers on one port, within minutes, and will hand the list to a deeper tool later.",b:["sweep"],
+  s:`Discovered open port 443/tcp on 198.51.100.17
+Discovered open port 443/tcp on 198.51.100.42
+Discovered open port 443/tcp on 198.51.100.88`},
+ "angry-ip-scanner":{g:"host",j:"See quickly which hosts in a subnet are alive, from a simple GUI.",r:"A subnet: live hosts and a few common ports",h:"Active · Agentless · Ping and port check",p:"P",o:"A table of IPs with ping time, hostname, and open ports (exportable)",k:["help desk","free GUI","which IPs in this /24 are alive"],
+  v:[["Nmap","Nmap goes much deeper but is CLI-first; Angry IP Scanner is the lightweight point-and-click option.","is a lightweight point-and-click app that lists live addresses and hostnames, with no version, OS, or script depth"],["Masscan","Masscan is for huge ranges at high speed; Angry IP Scanner is for one subnet.","covers a single subnet with a simple GUI rather than a huge range"]],
+  e:"A help-desk tech wants a simple graphical way to see which addresses in one /24 respond, with their hostnames, and export the list.",b:["gui"]},
+ "nessus":{g:"host",j:"Scan hosts for known CVEs, missing patches, and misconfigurations, with or without credentials.",r:"Hosts and applications: known CVEs, missing patches, config audits",h:"Active · Agentless (credentialed or not) · Plugin (signature) based",p:"P",o:"A findings report with CVSS scores, plugin IDs, and remediation advice",k:["credentialed scan","plugin","CVSS report","compliance audit"],x:["openvas"],
+  v:[["OpenVAS","Same job; Nessus is Tenable's commercial product and OpenVAS is the open-source one.","is the commercial product from Tenable"],["Nuclei","Nuclei runs quick YAML templates; it is not a full credentialed audit.","runs full credentialed audits, not quick template checks"]],
+  e:"You need a recurring authenticated check of 400 servers that rates every finding by CVSS and lists each missing patch.",b:["vulnerability scan","vulnerability scanner","vuln scan","plugin"],
+  s:`Plugin ID : 57582
+Name      : SSL Self-Signed Certificate
+Risk      : Medium (CVSS v3.0 6.5)
+Host      : 10.20.4.31:443/tcp
+Synopsis  : The SSL certificate chain for
+this service cannot be trusted.`},
+ "openvas":{g:"host",j:"Run open-source vulnerability scans (Greenbone) against hosts and services.",r:"Hosts and applications: known CVEs and misconfigurations",h:"Active · Agentless · Feed-based (NVT signatures)",p:"P",o:"Scan reports with severity (CVSS) and the NVT that matched",k:["Greenbone","GVM","NVT feed","open-source scanner"],x:["nessus"],
+  v:[["Nessus","Same job; Nessus is commercial, OpenVAS is open source.","is the free open-source option maintained by Greenbone"],["Nuclei","Nuclei is a quick template runner; OpenVAS is a full scanner.","is a full scanner with a regularly updated feed, not a template runner"]],
+  e:"A budget-limited team wants a free, open-source way to run scheduled authenticated checks of its servers against a regularly updated feed of known flaws.",b:["greenbone","vulnerability scan","vulnerability scanner"]},
+ "nuclei":{g:"host",j:"Check many targets quickly for a specific CVE or misconfiguration using YAML templates.",r:"URLs and hosts, tested with community YAML templates",h:"Active · Agentless · Template-based",p:"P",o:"A list of matched templates per target (ID, severity, URL)",k:["templates","YAML","validate a CVE across many hosts"],
+  v:[["Nessus","Nessus is a full scanner with credentialed audits; Nuclei is a fast template runner.","runs small shareable templates for one flaw across many hosts, not a full credentialed audit"],["OpenVAS","OpenVAS is a full open-source scanner; Nuclei runs templates.","runs small shareable templates for one flaw across many hosts, not a full scanner"]],
+  e:"A new CVE is announced and you must check 3,000 web endpoints within the hour using a small, shareable definition file written for just that flaw.",b:["template","yaml"],
+  s:`[CVE-2021-41773] [http] [critical]
+  http://10.9.8.7/cgi-bin/.%2e/.%2e/etc/passwd
+[tech-detect:nginx] [http] [info]
+  https://app.example.com`},
+ "burp-suite":{g:"host",j:"Intercept, tamper with, and replay web traffic; scan web apps (commercial).",r:"Web application requests and responses via an intercepting proxy",h:"Manual and active scanning · Agentless · Proxy-based DAST",p:"P",o:"An issue list with severity and confidence, plus request/response pairs",k:["intercept proxy","Repeater","Intruder","DAST"],x:["zap"],
+  v:[["ZAP","ZAP is the free OWASP equivalent; Burp is the commercial one.","is the commercial proxy with Repeater and Intruder"],["Nikto","Nikto checks the web server for default and dangerous files; Burp tests the app's requests.","tests the application's requests through a proxy, not just the server's default files"]],
+  e:"A tester needs to pause a login request mid-flight, change a hidden form field, and replay it to see how the server reacts, using a commercial toolkit.",b:["proxy","dast"]},
+ "zap":{g:"host",j:"Free OWASP proxy and scanner for finding web-app flaws.",r:"Web application requests and responses via an intercepting proxy",h:"Passive and active scan modes · Agentless · Proxy-based DAST",p:"P",o:"Alerts ranked High to Informational with the offending request",k:["OWASP","free proxy","spider","active scan"],x:["burp-suite"],
+  v:[["Burp Suite","Burp is the commercial option; ZAP is the free OWASP one.","is the free, OWASP-maintained option"],["Nikto","Nikto is a server-file checker; ZAP is a proxy that crawls and attacks the app.","crawls and attacks the app through a proxy, not just the server's default files"]],
+  e:"A dev team with no budget wants a free tool that crawls its staging site in CI and flags injection and XSS issues.",b:["owasp","proxy","dast"]},
+ "nikto":{g:"host",j:"Check a web server for dangerous files, outdated software, and misconfigurations.",r:"A web server (HTTP or HTTPS)",h:"Active · Agentless · Signature-style checks (noisy)",p:"P",o:"A text list of findings: exposed files, default pages, outdated versions",k:["web server scan","dangerous files","default files","noisy"],
+  v:[["Burp Suite","Burp and ZAP are proxies that test the app's logic; Nikto checks the server itself.","checks the web server for default and dangerous files and old versions, and is not a proxy"],["ZAP","ZAP is a proxy that crawls the app; Nikto is a one-shot server check.","is a one-shot server check, not a crawling proxy"]],
+  e:"You want a fast, noisy check of one web server for default files, dangerous scripts, and outdated server software.",b:["web server scan"],
+  s:`+ Server: Apache/2.4.29 (Ubuntu)
++ X-Frame-Options header is not present.
++ /admin/: This might be interesting.
++ /phpinfo.php: phpinfo() output found.
++ 7915 requests: 4 item(s) reported`},
+ "wireshark":{g:"net",j:"Read packets one by one: decode protocols and follow a conversation.",r:"A packet capture file (pcap) or a live interface",h:"Passive · Agentless · Protocol decoding in a GUI",p:"A",o:"A packet list with protocol tree and byte view, plus reassembled streams",k:["follow TCP stream","inspect a pcap","display filter","protocol tree"],
+  v:[["tcpdump","tcpdump captures from the CLI; Wireshark is the GUI deep-dive.","is the graphical deep-dive that decodes each packet field by field"],["Zeek","Zeek summarizes sessions in logs; Wireshark shows every packet.","shows every individual packet, not session summaries"]],
+  e:"You have a saved capture from the SPAN port and need to reassemble one suspicious conversation and read its cleartext payload.",b:["pcap","packet capture","follow tcp"],
+  s:`No. Source       Dest         Info
+41  10.4.12.88   203.0.113.9  52841 > 443 [SYN]
+42  203.0.113.9  10.4.12.88   443 > 52841 [SYN, ACK]
+43  10.4.12.88   203.0.113.9  52841 > 443 [ACK]`},
+ "tcpdump":{g:"net",j:"Capture and filter packets from the command line.",r:"A network interface (or a pcap) with BPF filters",h:"Passive · Agentless · CLI capture",p:"DA",o:"One text line per packet, or a .pcap written with -w",k:["BPF filter","-w capture.pcap","capture on the CLI"],
+  v:[["Wireshark","Wireshark is the GUI decoder; tcpdump is the lightweight capturer you often run first.","is a lightweight command-line capturer you run on a headless host and often open elsewhere afterwards"]],
+  e:"On a headless Linux server you must record only the traffic to one host and port into a file that you can open elsewhere later.",b:["bpf","command line","cli"],
+  s:`14:02:11.301 IP 10.4.12.88.52841 > 203.0.113.9.443: Flags [S], seq 1830417, length 0
+14:02:11.318 IP 203.0.113.9.443 > 10.4.12.88.52841: Flags [S.], seq 90112, ack 1830418, length 0`},
+ "snort":{g:"net",j:"Match traffic against rules; alert (IDS) or drop inline (IPS).",r:"Live packets (or a pcap) checked against signature rules",h:"Passive as IDS, inline as IPS · Agentless · Signature-based",p:"DC",o:"Alert lines with SID, message, classification, priority, and the 5-tuple",k:["alert rule","sid:","$HOME_NET","IDS vs inline IPS"],x:["suricata"],
+  v:[["Suricata","Classic Snort 2 is single-threaded; Suricata is multithreaded with EVE JSON.","is the classic single-threaded engine with the original rule syntax"],["Zeek","Zeek writes protocol logs for hunting; Snort raises alerts when a rule matches.","raises an alert when a rule matches instead of writing session logs"]],
+  e:"A sensor compares each packet with a set of written match rules and flags traffic that fits a known exploit pattern; the same sensor can also be placed in line to block it.",b:["ids","ips","intrusion detection","intrusion prevention","signature"],
+  s:`[**] [1:498:8] ATTACK-RESPONSES id check returned root [**]
+[Classification: Potentially Bad Traffic] [Priority: 2]
+{TCP} 198.51.100.7:80 -> 10.4.12.88:49213`},
+ "suricata":{g:"net",j:"Multithreaded IDS/IPS that reads Snort-style rules and logs EVE JSON.",r:"Live packets (or a pcap) checked against signature rules and protocol detection",h:"Passive as IDS, inline as IPS · Agentless · Signature + protocol detection",p:"DC",o:"EVE JSON events (alert, dns, http, tls, flow) and fast.log",k:["multi-threading","EVE JSON","automatic protocol detection"],x:["snort"],
+  v:[["Snort","Classic Snort 2 is single-threaded; Suricata is multithreaded with EVE JSON.","spreads work across many CPU cores and writes structured EVE JSON"],["Zeek","Zeek writes protocol logs; Suricata alerts on signatures.","alerts on signatures instead of writing session logs"]],
+  e:"A busy 10 Gbps link needs rule-based alerting that spreads the work across many CPU cores and writes structured JSON for the log pipeline.",b:["ids","ips","intrusion detection","intrusion prevention","signature","multithread"],
+  s:`{
+ "event_type": "alert",
+ "src_ip": "198.51.100.7",
+ "dest_ip": "10.4.12.88",
+ "proto": "TCP",
+ "alert": {
+  "signature_id": 2100498,
+  "signature": "GPL ATTACK_RESPONSE id check returned root",
+  "severity": 2
+ }
+}`},
+ "zeek":{g:"net",j:"Write protocol and session logs from a traffic feed so you can hunt.",r:"A traffic copy (tap or SPAN), turned into logs",h:"Passive · Agentless · Protocol analysis (behavior and logs, not signatures)",p:"DA",o:"TSV or JSON logs: conn.log, dns.log, http.log, ssl.log",k:["conn.log","conn_state S0","byte counts","one log per protocol"],
+  v:[["Snort","Snort alerts when a rule matches; Zeek writes logs and is not an alerting IDS.","writes protocol and session logs for hunting rather than raising alerts on rules"],["Wireshark","Wireshark is a packet-by-packet GUI decode; Zeek is session logs.","summarizes traffic into session logs instead of showing individual packets"],["NetFlow","NetFlow is who talked, on which ports, and how many bytes; Zeek also logs DNS, HTTP, and TLS details.","also records DNS names, HTTP requests, and TLS certificates, not just who talked and how many bytes"]],
+  e:"From stored records (not live alerts), you must answer which internal hosts talked to 203.0.113.9 last week, how many bytes moved, and which DNS names and TLS certificates were involved.",b:["conn.log","hunt"],
+  s:`uid          C18aK2
+id.orig_h    10.4.12.88  id.orig_p 52841
+id.resp_h    203.0.113.9 id.resp_p 443
+proto tcp    service ssl duration  41.208
+orig_bytes   18420       resp_bytes 291033
+conn_state   SF`},
+ "scoutsuite":{g:"cloud",j:"Audit a live multi-cloud account's configuration through its APIs.",r:"A deployed cloud account (AWS, Azure, GCP) via read-only APIs",h:"API-based · Agentless · Rule-based configuration audit",p:"P",o:"A local HTML report of risky findings by service",k:["existing cloud environment","API-based audit","multi-cloud","HTML report"],x:["prowler"],
+  v:[["Checkov","Checkov reads the Terraform file before deploy; ScoutSuite reads the live account.","reads the live account through APIs, not a template file"],["Prowler","Prowler is the usual CIS/compliance answer; ScoutSuite is the multi-cloud posture report.","produces a multi-cloud posture report as a browsable page, rather than control-by-control compliance output"]],
+  e:"A security team must assess what is already running across an AWS, Azure, and GCP estate with read-only credentials and get one browsable report.",b:["multi-cloud","cloud audit"]},
+ "prowler":{g:"cloud",j:"Check a live cloud account against CIS and other compliance benchmarks.",r:"A deployed cloud account (mainly AWS) via read-only APIs",h:"API-based · Agentless · Benchmark and compliance checks",p:"P",o:"Pass/fail per control mapped to frameworks (CIS, PCI DSS), as CSV, JSON, or HTML",k:["CIS benchmark on the account","compliance mapping","AWS account audit"],x:["scoutsuite"],
+  v:[["ScoutSuite","Same input; Prowler is the usual compliance-against-the-live-account answer.","maps results to compliance controls with pass/fail per control"],["Checkov","Checkov scans IaC files before deploy; Prowler checks what is deployed.","checks the deployed account, not a template"]],
+  e:"An auditor asks for pass/fail evidence for each control of a published hardening standard on a production cloud account.",b:["cis","benchmark","compliance"]},
+ "trivy":{g:"cloud",j:"Find known vulnerabilities in container images, packages, and some IaC.",r:"Container images, filesystems, and package lists (plus some IaC)",h:"Static · Agentless · Vulnerability-database matching",p:"P",o:"A table of CVEs by package with installed and fixed versions and severity",k:["container image","OS packages in the image","scan the artifact"],x:["grype"],
+  v:[["Checkov","Checkov flags misconfig in templates; Trivy flags vulnerable packages in what you built.","finds vulnerable packages inside a built artifact, rather than misconfigurations in a template"],["Grype","Grype is a similar image and package scanner but is not on the official list.","is on the official list and also covers filesystems and some IaC"]],
+  e:"Before pushing, you want to know which packages inside a built image have known CVEs and which version fixes each one.",b:["container","cve scan"],
+  s:`Library  Vulnerability  Severity  Installed  Fixed
+openssl  CVE-2023-0286  HIGH      3.0.7-r0   3.0.8-r0
+zlib     CVE-2022-37434 CRITICAL   1.2.12-r1  1.2.12-r2`},
+ "checkov":{g:"cloud",j:"Scan infrastructure-as-code templates for misconfigurations before deploy.",r:"IaC templates: Terraform, CloudFormation, Kubernetes manifests",h:"Static · Agentless · Policy-based file scan",p:"P",o:"Passed/failed checks (CKV_ IDs) with the resource and file line",k:["Terraform file","before deploy","IaC misconfiguration"],x:["terrascan"],
+  v:[["Prowler","Prowler logs into the live account; Checkov never does.","reads the template files and never touches a live account"],["ScoutSuite","ScoutSuite audits the live account; Checkov reads files.","reads the template files and never touches a live account"],["Trivy","Trivy finds vulnerable packages in artifacts; Checkov finds misconfigurations in templates.","finds misconfigurations in templates rather than vulnerable packages in built artifacts"]],
+  e:"A pull request changes a deployment template file, and the pipeline must block it if it would create a publicly readable storage bucket, before anything is deployed.",b:["iac","terraform","infrastructure as code"],
+  s:`Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	FAILED for resource: aws_s3_bucket.logs
+	File: /main.tf:12-20`},
+ "cyberchef":{g:"file",j:"Decode, decompress, and convert encoded data with chained operations.",r:"Encoded text or binary blobs",h:"Local transform · Agentless · Recipe-based",p:"A",o:"Decoded or decrypted text or data from a recipe (for example From Base64, then Gunzip)",k:["From Base64","From Hex","decode this string","recipe"],
+  v:[["Strings","Strings extracts readable text from a binary; CyberChef transforms encodings.","transforms and decodes encodings in chained steps rather than pulling printable text from a binary"]],
+  e:"A script in a phishing attachment holds a long blob of encoded text with several nested layers, and you need to peel them off to read what it does.",b:["base64","decode","recipe"]},
+ "strings":{g:"file",j:"Pull readable text out of a binary without running it.",r:"A binary file (static, nothing executed)",h:"Static · Agentless · Text extraction",p:"A",o:"A list of printable strings: URLs, IPs, commands, file paths",k:["run strings on the binary","extract text without executing"],
+  v:[["CyberChef","CyberChef decodes and transforms; Strings only lists readable text.","lists printable text in a binary and does not transform encodings"],["Cuckoo Sandbox","A sandbox runs the file; Strings never executes it.","never runs the file"]],
+  e:"Before detonating anything, you want a quick, safe peek at any URLs, registry paths, or commands embedded in a suspicious executable.",b:["readable text","printable"],
+  s:`http://203.0.113.50/gate.php
+cmd.exe /c powershell -enc
+Software\\Microsoft\\Windows\\CurrentVersion\\Run
+GetProcAddress`},
+ "virustotal":{g:"file",j:"See what many antivirus engines and sources say about a file, hash, URL, or domain.",r:"File hashes, files, URLs, domains, and IPs submitted to a reputation service",h:"Passive query · Agentless · Multi-engine reputation",p:"DA",o:"A detection ratio (for example 47/72), vendor verdicts, relations, and community comments",k:["have others seen this hash","how many vendors flag it"],
+  v:[["YARA","YARA is your own rule; VirusTotal is a reputation service.","is a reputation service built from many vendors' verdicts, not rules you write"],["AbuseIPDB","AbuseIPDB reports on IP abuse; VirusTotal is mostly files and URLs.","is mostly about files, hashes, and URLs"]],
+  e:"An alert gives you a SHA-256 hash, and you want to know how many vendors already flag it without uploading the file.",b:["antivirus","reputation"],
+  s:`47 / 72 security vendors flagged this
+file as malicious
+SHA-256  9f86d081884c7d65...
+File type  Win32 EXE
+First seen 2026-11-28`},
+ "yara":{g:"file",j:"Classify files or memory with pattern rules that you write.",r:"Files, processes, or memory scanned against your rules",h:"Static · Agentless · Rule (pattern) based",p:"DA",o:"The names of rules that matched, per file or process",k:["rule { strings: … condition: }","detect this family"],
+  v:[["VirusTotal","VirusTotal is a reputation lookup; YARA is your own logic.","runs rules that you write yourself, not a vendor reputation lookup"],["Strings","Strings only lists text; YARA matches patterns and conditions.","matches patterns and conditions you define, not just printable text"]],
+  e:"You have written a text file of byte and string patterns that describe one malware family, and want to run it across a folder of samples.",b:["rule"],
+  sp:"An analyst saves the following to a file and runs it across a folder of samples. Which tool reads this?",
+  s:`rule Suspicious_Loader {
+  strings:
+    $a = "VirtualAlloc"
+    $b = { 4D 5A 90 00 }
+  condition:
+    $b at 0 and $a
+}`},
+ "joe-sandbox":{g:"file",j:"Detonate a suspicious file in isolation and report its behavior (commercial).",r:"A suspicious file or URL, executed in an isolated environment",h:"Active (runs the sample) · Agentless · Behavior-based",p:"A",o:"A behavior report: processes, network calls, dropped files, ATT&CK mapping, verdict",k:["detonate","sandbox report","commercial option next to Cuckoo"],x:["cuckoo-sandbox"],
+  v:[["Cuckoo Sandbox","Cuckoo is open source; Joe Sandbox is the commercial option.","is the commercial option"],["Strings","Strings never runs the file; Joe Sandbox executes it.","executes the sample and reports behavior"]],
+  e:"You must run a suspicious attachment in a throwaway environment and get a polished report of what it spawned, contacted, and dropped, using a commercial service.",b:["sandbox","detonate"]},
+ "cuckoo-sandbox":{g:"file",j:"Open-source sandbox that runs a sample in an isolated VM and records behavior.",r:"A suspicious file, executed in an isolated VM",h:"Active (runs the sample) · Agentless · Behavior-based",p:"A",o:"A behavior report: API calls, network traffic, dropped files, screenshots",k:["open-source sandbox","detonate in an isolated VM"],x:["joe-sandbox"],
+  v:[["Joe Sandbox","Joe Sandbox is the commercial option; Cuckoo is open source.","is the self-hosted open-source option"],["YARA","YARA never runs the file; Cuckoo executes it.","executes the sample and records behavior"]],
+  e:"You want a self-hosted, open-source system that runs a sample in a throwaway VM and records every call it makes.",b:["sandbox","detonate"]},
+ "siem":{g:"log",j:"Collect, correlate, and alert on logs from many sources.",r:"Logs from many sources (firewalls, servers, apps)",h:"Passive · Collectors (agent or agentless) · Correlation rules",p:"DA",o:"Alerts, dashboards, and searchable normalized logs",k:["correlation","log aggregation","dashboards","what fired"],x:["splunk","elk","graylog"],
+  v:[["SOAR","SIEM tells you what fired; SOAR runs the response workflow.","collects and correlates logs and raises the alert, rather than running the response"],["EDR","EDR is the agent on one host; SIEM is the central log store.","pulls logs from many sources into one place instead of watching a single host"]],
+  e:"Firewall, VPN, and domain controller logs each hold a piece of one attack, and you need one place that ties the events together and alerts on the pattern.",b:["log aggregation","correlation"]},
+ "soar":{g:"log",j:"Automate response with playbooks across other tools.",r:"Alerts and case data from SIEM, EDR, email, and ticketing",h:"Orchestration · Connectors and APIs · Playbook-driven",p:"DCR",o:"Executed playbook runs: enrichment, tickets, blocks, notifications",k:["automate the workflow","playbook across tools"],
+  v:[["SIEM","SIEM tells you; SOAR acts.","runs automated response steps across other tools rather than collecting logs"]],
+  e:"Every phishing alert needs the same eight steps: look up the sender, detonate the file, block the sender, and open a ticket. You want it to happen with no analyst clicking.",b:["playbook","automate"]},
+ "edr":{g:"end",j:"Watch and respond on an individual endpoint.",r:"A single host: processes, files, memory, host network",h:"Active and passive · Agent-based · Behavior plus signatures",p:"DAC",o:"Process trees, detections, and response actions (isolate, kill, collect)",k:["isolate the host","endpoint agent","process on this workstation"],x:["crowdstrike","sentinelone"],
+  v:[["SIEM","SIEM is the central log lake; EDR is the host agent.","runs as an agent on one host and can isolate it, instead of aggregating logs"],["XDR","XDR correlates across endpoint, network, email, identity, and cloud; EDR is the endpoint layer.","covers the endpoint only, not email, identity, and cloud together"]],
+  e:"One workstation is running a macro-spawned process. You must cut it off from the network and kill that process remotely without touching any other system.",b:["endpoint","edr"],
+  s:`Alert: Suspicious child process
+Host: WS-0142   User: jdoe
+winword.exe -> powershell.exe -enc JAB...
+Action: network containment applied`},
+ "xdr":{g:"end",j:"Correlate and respond across endpoint, network, email, identity, and cloud.",r:"Endpoint plus network, email, identity, and cloud telemetry",h:"Active and passive · Agents and API integrations · Cross-layer correlation",p:"DAC",o:"One unified incident with actions such as disable the account and isolate the host",k:["unified incident across email and endpoint","disable the account and isolate the host"],
+  v:[["EDR","EDR is the endpoint layer; XDR is the cross-layer story.","ties email, identity, and endpoint signals into one incident rather than only the host"]],
+  e:"A phish lands in a mailbox, the user signs in from a new country, and then a laptop runs a script. You need one correlated incident across mail, identity, and endpoint with one-click response.",b:["xdr","cross-layer"]},
+ "mdm":{g:"end",j:"Manage, enforce policy on, and remotely lock or wipe phones and tablets.",r:"Enrolled mobile devices",h:"Active · Agent or enrollment profile · Policy-based",p:"PCR",o:"A device inventory, policy compliance status, and remote lock or wipe actions",k:["company phone","remote wipe","enrolled device"],
+  v:[["EDR","EDR is for PCs and servers with a behavior agent; MDM manages phones and tablets by policy.","manages enrolled phones and tablets by policy and can wipe them remotely, not watch process behavior"]],
+  e:"A company phone is lost. You need to see which apps it holds, enforce a passcode policy, and wipe it remotely.",b:["mobile device management","remote wipe"]},
+ "ueba":{g:"log",j:"Flag users and devices whose behavior deviates from their own baseline.",r:"User and entity activity over time",h:"Passive · Data feeds · Behavior (baseline) based, not signature",p:"D",o:"Risk scores and anomaly alerts per user or entity",k:["this user normally queries 200 rows and tonight exported 2 million"],
+  v:[["Snort","Snort and YARA match known patterns; UEBA flags deviation from a baseline.","spots deviation from a user's normal behavior where no known signature exists"],["YARA","YARA matches written patterns; UEBA learns normal behavior.","spots deviation from a user's normal behavior where no known signature exists"]],
+  e:"A user who normally reads 200 rows a day exported 2 million tonight. No signature exists for this, but it is far outside their normal.",b:["baseline","anomaly","behavior analytics"],
+  s:`User: svc-reports      Risk score: 92
+Baseline: 200 rows/day
+Observed: 2,100,000 rows
+Peer-group deviation: +3,400%`},
+ "otx":{g:"intel",j:"Share and look up community threat intelligence in subscribable pulses.",r:"Community-submitted indicators: IPs, domains, hashes",h:"Query and API · Agentless · Community intelligence",p:"DA",o:"Pulses of indicators of compromise with tags and context",k:["pulses","community threat feed"],x:["misp","opencti"],
+  v:[["MISP","MISP is structured, self-hosted sharing; OTX is community pulses.","is a free community feed of pulses you subscribe to"],["OpenCTI","OpenCTI is a knowledge-graph platform; OTX is community pulses.","is a free community feed of pulses, not a graph platform"]],
+  e:"You want a free, community-fed list of indicators tied to a campaign that you can subscribe to and pull into your other tools.",b:["pulse","threat intelligence"]},
+ "misp":{g:"intel",j:"Share structured threat intelligence as events and attributes between organizations.",r:"Structured indicator events shared with partners",h:"Self-hosted platform · Sync and feeds · Structured (STIX / MISP format)",p:"DA",o:"Events with attributes and tags, exportable as STIX, CSV, or IDS rules",k:["events and attributes","galaxies","sync with partners"],x:["otx","opencti"],
+  v:[["OTX","OTX is community pulses; MISP is structured intel sharing.","is a self-hosted platform for structured events synced with partners"],["OpenCTI","OpenCTI is a knowledge graph; MISP is event-based sharing.","is event-based sharing, not a relationship graph"]],
+  e:"Your ISAC wants a self-hosted platform to exchange structured indicator sets with partners, tag them, and sync them automatically.",b:["threat intelligence"]},
+ "opencti":{g:"intel",j:"Model threat intel as a knowledge graph of actors, malware, and campaigns (STIX 2.1).",r:"Intel from reports, feeds, and connectors, linked in a graph",h:"Self-hosted platform · Connectors · STIX 2.1 graph",p:"A",o:"A graph of actors, campaigns, malware, and indicators with relationships",k:["knowledge graph","STIX 2.1","connectors"],x:["otx","misp"],
+  v:[["MISP","MISP is event-based sharing; OpenCTI is a relationship graph.","links actors, campaigns, and malware in a knowledge graph"],["OTX","OTX is a community feed; OpenCTI structures intel into a graph.","links actors, campaigns, and malware in a knowledge graph, not a community feed"]],
+  e:"An intel team wants to see which threat actors link to which malware families and campaigns, in a connected view fed by many report sources.",b:["knowledge graph","threat intelligence"]},
+ "mxtoolbox":{g:"intel",j:"Check DNS, mail-server, SPF/DKIM/DMARC records, and blocklist status.",r:"DNS records, mail headers, and blocklists",h:"Passive query · Agentless · Web lookups",p:"DA",o:"Record results and pass/fail checks (SPF, DKIM, DMARC, blacklist status)",k:["SPF DKIM DMARC","blacklist check","MX lookup","email headers"],
+  v:[["WHOIS","WHOIS shows who registered a domain; MXToolbox tests its mail and DNS configuration.","tests mail and DNS configuration and blocklist status, not registration"]],
+  e:"Customers say your outbound mail lands in spam. You want to check whether the sender-authentication records are valid and whether the mail server's IP is on any blocklists.",b:["spf","dkim","dmarc","blacklist","mx"]},
+ "metasploit":{g:"adv",j:"Launch exploits and post-exploitation modules against vulnerable targets.",r:"Remote targets, through exploit and payload modules",h:"Active · Agentless (payload becomes the agent) · Exploit framework",p:"P",o:"Sessions (for example Meterpreter) and module results",k:["exploit module","payload","Meterpreter","post-exploitation"],
+  v:[["Atomic Red Team","Atomic Red Team runs small technique tests to check detections; Metasploit exploits vulnerabilities.","exploits a vulnerable service to get a session, rather than running a small detection test"],["Caldera","Caldera automates adversary emulation with agents; Metasploit is an exploit framework.","exploits a vulnerable service to get a session, rather than running an automated emulation plan"]],
+  e:"In an authorized test, you want to take a confirmed vulnerable service and prove the risk by launching a matching attack module and getting a remote session.",b:["exploit","payload"],
+  s:`[*] Started reverse TCP handler on 10.0.0.5:4444
+[*] Meterpreter session 1 opened
+    (10.0.0.5:4444 -> 10.0.0.77:49822)`},
+ "atomic-red-team":{g:"adv",j:"Run small, mapped tests of single ATT&CK techniques to check your detections.",r:"Your own endpoints, running individual technique tests",h:"Active · Run on the endpoint (script) · Technique by technique",p:"P",o:"Test results to compare against alerts, mapped to ATT&CK technique IDs",k:["one ATT&CK technique","validate a detection","small test"],
+  v:[["Caldera","Caldera chains many steps automatically with agents; Atomic Red Team runs one small test.","runs one small test per technique to validate a detection, not an automated chain"],["Metasploit","Metasploit exploits; Atomic Red Team tests detections.","validates detections with a small technique test instead of exploiting a flaw"]],
+  e:"You want to verify that your endpoint alerts fire for credential dumping (T1003) by running one small, isolated test for just that behavior, nothing more.",b:["att&ck","technique","adversary emulation"]},
+ "caldera":{g:"adv",j:"Automate multi-step adversary emulation with agents (MITRE).",r:"Endpoints running agents that execute chained abilities",h:"Active · Agent-based · Automated ATT&CK operations",p:"P",o:"Operation reports showing each ability, its result, and its ATT&CK technique",k:["automated adversary emulation","agents","operations"],
+  v:[["Atomic Red Team","Atomic Red Team runs one small test; Caldera chains many steps.","chains many steps automatically using agents across several hosts"],["Metasploit","Metasploit is an exploit framework; Caldera emulates a whole adversary playbook.","emulates a whole adversary playbook with agents instead of exploiting one service"]],
+  e:"A security team wants an automated, chained operation that mimics an adversary's whole sequence across several hosts using small agents, and then shows which steps were detected.",b:["att&ck","adversary emulation","purple team"]},
+ /* ---- not on the official named list ---- */
+ "terrascan":{g:"cloud",j:"Scan IaC templates for policy violations before deploy.",r:"IaC templates (Terraform, Kubernetes, and others)",h:"Static · Agentless · Policy-as-code (OPA)",p:"P",o:"Violations by file and rule",k:["IaC policy scan","OPA"],x:["checkov"],v:[["Checkov","Checkov is the official CS0-004 answer for IaC misconfiguration.","is not on the official list"]],e:"You want a policy-driven check of Kubernetes and Terraform files in a pipeline, before anything is deployed.",b:["iac","opa"]},
+ "grype":{g:"cloud",j:"Scan container images and filesystems for known vulnerabilities.",r:"Container images, filesystems, and SBOMs",h:"Static · Agentless · Vulnerability-database matching",p:"P",o:"A table of vulnerable packages with fixed versions",k:["SBOM","image scan"],x:["trivy"],v:[["Trivy","Trivy is the official CS0-004 answer for image and package vulnerabilities.","is not on the official list"]],e:"You want to feed a software bill of materials to a command-line tool and list vulnerable packages by severity.",b:["sbom","container"]},
+ "zmap":{g:"host",j:"Sweep the internet for one port at very high speed.",r:"Internet-scale address space, one port",h:"Active · Agentless · Stateless single-port probe",p:"P",o:"A list of responding addresses",k:["single-port internet scan"],x:["masscan"],v:[["Masscan","Masscan is the official fast-sweeper.","is not on the official list"]],e:"A researcher wants to probe the entire IPv4 space for one port in under an hour from one machine.",b:["sweep"]},
+ "qualys":{g:"host",j:"Cloud-delivered vulnerability management with scanners and lightweight agents.",r:"Hosts and applications, scanned from a cloud console",h:"Active and agent-based · Cloud-managed · Signature (QIDs)",p:"P",o:"Dashboards and reports of vulnerabilities by asset",k:["cloud console","agent","QID"],x:["nessus","openvas"],v:[["Nessus","Nessus is the official commercial scanner on CS0-004.","is a SaaS platform with agents, and is not on the official list"]],e:"A large enterprise wants a SaaS-managed program where small agents on each asset report to a cloud console.",b:["vulnerability management"]},
+ "pacu":{g:"cloud",j:"Exploit AWS accounts to test privilege escalation and persistence.",r:"A live AWS account, using stolen or test credentials",h:"Active · Agentless · Exploitation modules",p:"P",o:"Module results and discovered permissions",k:["AWS exploitation","IAM privilege escalation"],v:[["Prowler","Prowler audits against benchmarks; Pacu attacks.","exploits misconfigurations instead of auditing them"]],e:"In an authorized test you hold one low-privilege cloud API key and want to see how far its permissions can be escalated.",b:["iam","aws"]},
+ "shodan":{g:"intel",j:"Search an internet-wide index of exposed devices and services.",r:"Banners and ports collected from internet-facing hosts",h:"Passive query · Agentless · Pre-collected scan data",p:"PA",o:"Hosts, open ports, banners, and certificates matching a query",k:["exposed services","internet-wide search"],x:["censys"],v:[["AbuseIPDB","AbuseIPDB reports abuse; Shodan shows what is exposed.","shows which ports and banners an address exposes, not abuse reports"],["WHOIS","WHOIS shows ownership; Shodan shows exposed services.","shows what is exposed, not who owns it"]],e:"You want to see which of your company's internet-facing addresses expose remote desktop or an open database, as seen by a public index, without scanning them yourself.",b:["exposed"]},
+ "censys":{g:"intel",j:"Search internet-wide host and certificate data.",r:"Scan data on hosts and TLS certificates",h:"Passive query · Agentless · Pre-collected scan data",p:"PA",o:"Hosts and certificates matching a query",k:["certificate search"],x:["shodan"],v:[["Shodan","Shodan is the more common distractor; Censys leans on certificates.","leans on certificate and host data"]],e:"You want to find every internet host presenting a TLS certificate for your organization's domain, from a public index.",b:[]},
+ "theharvester":{g:"intel",j:"Collect emails, subdomains, and names for a domain from public sources.",r:"Search engines and public data sources",h:"Passive · Agentless · Scripted collection",p:"P",o:"Lists of emails, subdomains, and hosts",k:["email harvesting"],v:[["Recon-ng","Recon-ng is the official modular framework.","is a single-purpose command-line collector, not a modular framework"]],e:"From a terminal, you want a quick list of staff email addresses and subdomains for one domain, taken from search engines.",b:[]},
+ "volatility":{g:"file",j:"Analyze a memory (RAM) image for processes, connections, and injected code.",r:"A memory dump",h:"Static analysis of a captured image · Agentless · Plugin-based",p:"A",o:"Process lists, network connections, injected code, loaded DLLs",k:["memory image","pslist","malfind"],x:["autopsy","ftk"],v:[["Autopsy","Autopsy analyzes disk images; Volatility analyzes memory.","analyzes memory, not disk"]],e:"A memory image was captured from a compromised server before shutdown; you must list its processes and find injected code.",b:[],
+  s:`Offset(V)  Name         PID   PPID  Thds
+0x8a1b2c   System       4     0     112
+0x8a9f10   svchost.exe  884   612   14
+0x8b44a0   nc.exe       4120  3320  2`},
+ "autopsy":{g:"file",j:"Examine a disk image: browse the file system, recover deleted files, and build a timeline.",r:"A disk image",h:"Static analysis of an image · Agentless · Open source (Sleuth Kit)",p:"A",o:"File listings, deleted-file recovery, keyword hits, and a timeline",k:["disk image","timeline","deleted files"],x:["volatility","ftk"],v:[["Volatility","Volatility reads memory; Autopsy reads disk.","analyzes disk images, not memory"]],e:"You have a bit-for-bit disk image and need to browse its file system, recover deleted files, and build a timeline of activity.",b:[]},
+ "ftk":{g:"file",j:"Create and review forensic disk images with hash verification (commercial).",r:"Disk media and images",h:"Static · Agentless · Imaging plus commercial case review",p:"A",o:"Verified forensic images and case review reports",k:["FTK Imager","hash verification","commercial forensics"],x:["autopsy","volatility"],v:[["Autopsy","Autopsy is open source; FTK is commercial.","is a commercial suite with an imager that verifies hashes"]],e:"You must make a verified forensic copy of a seized drive, hash-checked, using a commercial suite.",b:["forensic image"]},
+ "crowdstrike":{g:"end",j:"Vendor cloud-delivered EDR with a lightweight sensor (Falcon).",r:"A single host, reported to a cloud console",h:"Active and passive · Agent-based · Behavior plus signatures",p:"DAC",o:"Detections and response actions in a cloud console",k:["Falcon sensor"],x:["edr","sentinelone"],v:[["EDR","The objectives say EDR, not a brand.","is a vendor product, not a category"]],e:"A vendor-hosted console shows detections from a lightweight sensor on every laptop, and lets you contain a host from the browser.",b:["falcon"]},
+ "sentinelone":{g:"end",j:"Vendor EDR with autonomous on-agent detection and rollback (Singularity).",r:"A single host, reported to a management console",h:"Active and passive · Agent-based · Behavior (AI) based",p:"DAC",o:"Detections, storylines, and automatic remediation or rollback",k:["rollback","Singularity"],x:["edr","crowdstrike"],v:[["EDR","The objectives say EDR, not a brand.","is a vendor product, not a category"]],e:"An agent on each laptop detects ransomware on its own and rolls the files back to their prior state without waiting for the console.",b:["rollback"]},
+ "netflow":{g:"net",j:"Summarize who talked to whom, on which ports, and how many bytes.",r:"Flow records exported by routers and switches",h:"Passive · Agentless · Metadata only, no payload",p:"DA",o:"Flow records: addresses, ports, protocol, bytes, packets",k:["flow records","bytes per conversation"],v:[["Zeek","Zeek also logs DNS, HTTP, and TLS details.","records only who talked and how many bytes, with no DNS, HTTP, or TLS detail"]],e:"You only need a summary of who talked to whom over which ports and how many bytes moved, exported from routers, with no payload or protocol detail.",b:["flow"]},
+ "splunk":{g:"log",j:"Commercial log search and SIEM platform (SPL).",r:"Machine data and logs from many sources",h:"Passive · Forwarders · Search and correlation",p:"DA",o:"Searches, dashboards, and alerts",k:["SPL","forwarder"],x:["siem","elk","graylog"],v:[["SIEM","SIEM is the official category.","is a specific product"]],e:"Your team writes searches in a proprietary pipeline query language against indexed machine data, using forwarders on each server.",b:["spl"]},
+ "elk":{g:"log",j:"Open-source Elasticsearch, Logstash, Kibana stack for log search.",r:"Logs ingested through Logstash or Beats",h:"Passive · Shippers · Search and visualization",p:"DA",o:"Indexed logs and Kibana dashboards",k:["Elasticsearch","Kibana"],x:["siem","splunk","graylog"],v:[["SIEM","SIEM is the official category.","is a specific open-source stack"]],e:"You want an open-source stack where shippers feed an indexed search engine and a dashboard front end.",b:["kibana","elasticsearch"]},
+ "graylog":{g:"log",j:"Open-source log management with streams and alerts.",r:"Logs received over syslog and GELF",h:"Passive · Inputs · Streams and alerts",p:"DA",o:"Streams, dashboards, and alerts",k:["GELF","streams"],x:["siem","splunk","elk"],v:[["SIEM","SIEM is the official category.","is a specific open-source product"]],e:"You want an open-source log manager that receives syslog and a structured JSON log format and routes them into streams with alerts.",b:["gelf"]}
+};
+
+const TOOL_GROUPS = [
+  {id:'net', label:'Traffic & packets', sub:'tap, SPAN, pcap, or rules'},
+  {id:'host', label:'Hosts, ports & web apps', sub:'scanners and proxies'},
+  {id:'cloud', label:'Cloud & code', sub:'live APIs, IaC, or images'},
+  {id:'file', label:'Files, hashes & memory', sub:'samples and encodings'},
+  {id:'log', label:'Logs & behavior', sub:'aggregated telemetry'},
+  {id:'end', label:'Endpoints & devices', sub:'host agent or MDM'},
+  {id:'intel', label:'Intel & OSINT', sub:'public records and shared indicators'},
+  {id:'adv', label:'Emulation & exploits', sub:'tests of your defenses'}
+];
+const IR_PHASES = [
+  {k:'P', id:'prep', label:'Prep'},
+  {k:'D', id:'det', label:'Detection'},
+  {k:'A', id:'an', label:'Analysis'},
+  {k:'C', id:'con', label:'Containment'},
+  {k:'R', id:'rec', label:'Recovery'}
+];
+const TOOL_CAT_BAN = {
+  recon:['osint','reconnaissance'],
+  scan:['port scan','network scan','scanner'],
+  vuln:['vulnerability scan','vulnerability scanner','vuln scan','web scanner','dast'],
+  packets:['packet capture','pcap','intrusion detection','intrusion prevention'],
+  cloud:['cloud assessment','infrastructure as code','cspm'],
+  files:['sandbox','malware analysis'],
+  platforms:[],
+  other:['breach and attack','adversary emulation'],
+  extra:[]
+};
+TOOL_BANK.tools.forEach(t=>{
+  const s=TOOL_SCHEMA[t.id];
+  if (!s) return;
+  t.grp=s.g; t.job=s.j; t.reads=s.r; t.how=s.h; t.ph=s.p; t.out=s.o;
+  t.clues=s.k.slice();
+  t.look=s.v.map(a=>({name:a[0], diff:a[1], q:a[2]}));
+  t.ev=s.e; t.snip=s.s||''; t.snipPrompt=s.sp||'';
+  t.twins=(s.x||[]).slice(); t.ban=(s.b||[]).slice();
+});
+
 function emptyToolStore(){ return {stats:{}}; }
 function normalizeToolStore(s){
   if (!s || typeof s!=='object' || Array.isArray(s)) return emptyToolStore();
@@ -19601,7 +19914,7 @@ function renderHome(){
   modes.appendChild(modeCard('Domain / Module Study','Pick domains & modules, question count, optional timer, immediate feedback with explanations.','study'));
   modes.appendChild(modeCard('PBQ Practice Lab','Performance-based questions only — matching, ordering, log analysis, CVSS, firewall, lab scenarios.','pbq'));
   modes.appendChild(modeCard('Weak Areas','Draws from questions you missed previously (falls back to hard questions if history empty).','weak'));
-  const tdCard=el(`<div class="card"><h3 style="margin-top:0">Tool Drill</h3><p class="muted">Match official CS0-004 tools to scenarios. Flashcards, confused-pair tie-breakers, and a weak-tools review.</p><button class="btn primary" id="toolDrillHomeBtn">Open</button></div>`);
+  const tdCard=el(`<div class="card"><h3 style="margin-top:0">Tool Drill</h3><p class="muted">Tool cards, a Tool Matrix, and drills: name the tool from its output or the evidence you have, break ties, and fill in a card.</p><button class="btn primary" id="toolDrillHomeBtn">Open</button></div>`);
   tdCard.querySelector('button').onclick=()=> renderToolHub();
   modes.appendChild(tdCard);
   view.appendChild(modes);
@@ -20438,6 +20751,10 @@ function toolUniverse(opts){
   if (opts.category && opts.category!=='all') list=list.filter(t=>t.category===opts.category);
   return list;
 }
+function toolPool(opts){
+  opts=opts||toolDrillOpts;
+  return TOOL_BANK.tools.filter(t=> opts.officialOnly!==false ? t.official : true);
+}
 function toolStat(id){ return toolStore.stats[id] || {right:0, wrong:0}; }
 function recordToolResult(id, ok){
   if (!id) return;
@@ -20453,127 +20770,183 @@ function weakToolTargets(universe){
 }
 function toolAliases(name){
   const a=[name];
+  const bare=name.replace(/\s*\(.*\)\s*/,'').trim();
+  if (bare && bare!==name) a.push(bare);
   if (name==='Burp Suite') a.push('Burp');
   if (name==='Cuckoo Sandbox') a.push('Cuckoo');
-  if (name==='Joe Sandbox') a.push('Joe Sandbox','Joe');
-  if (name==='Metasploit (MSF)') a.push('Metasploit');
+  if (name==='Joe Sandbox') a.push('Joe');
+  if (name==='Metasploit (MSF)') a.push('Metasploit','MSF');
   if (name==='UEBA / OpenUBA') a.push('UEBA','OpenUBA');
-  if (name==='Angry IP Scanner') a.push('Angry IP Scanner');
+  if (name==='Atomic Red Team') a.push('Atomic');
   return a;
 }
-function nameHits(sentence, name){
-  return toolAliases(name).some(a=> sentence.includes(a));
+function toolCatLabel(id){ return (TOOL_BANK.categories.find(c=>c.id===id)||{}).label||id; }
+function phaseLabel(p){ return IR_PHASES.filter(x=>String(p||'').includes(x.k)).map(x=>x.label).join(' + '); }
+function hasTerm(text, term){
+  if (!term) return false;
+  const re=new RegExp('(^|[^a-z0-9])'+String(term).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])');
+  return re.test(String(text).toLowerCase());
 }
-function pickDistractors(tool, universe, n){
-  const likes=[], same=[], rest=[];
-  const likeNames=new Set((tool.lookalikes||[]).map(x=>x.toLowerCase()));
-  universe.forEach(o=>{
-    if (o.id===tool.id) return;
-    if (likeNames.has(o.name.toLowerCase()) || likeNames.has(o.id)) likes.push(o);
-    else if (o.category===tool.category) same.push(o);
+/* Leak check: the answer tool's name, its category, or an obvious giveaway keyword must not appear in a stem. */
+function toolLeaks(item){
+  const t=toolById(item.toolId);
+  if (!t) return [];
+  const prompt=item.prompt||'', all=prompt+'\n'+(item.snip||'');
+  const own=item.type==='tie' ? [] : (t.ban||[]); /* tie-breakers are about one separating detail, so only name/category words are barred there */
+  const out=[];
+  toolAliases(t.name).concat([t.id, toolCatLabel(t.category)]).forEach(x=>{ if (hasTerm(all,x)) out.push('name/category "'+x+'"'); });
+  (TOOL_CAT_BAN[t.category]||[]).concat(own).forEach(x=>{ if (hasTerm(prompt,x)) out.push('keyword "'+x+'"'); });
+  return out;
+}
+function pickDistractors(tool, pool, n, allowTwins){
+  const ex=new Set([tool.id]);
+  if (!allowTwins){
+    (tool.twins||[]).forEach(x=>ex.add(x));
+    pool.forEach(o=>{ if ((o.twins||[]).includes(tool.id)) ex.add(o.id); });
+  }
+  const likeNames=new Set((tool.look||[]).map(x=>x.name.toLowerCase()));
+  const likes=[], sameG=[], sameC=[], rest=[];
+  pool.forEach(o=>{
+    if (ex.has(o.id)) return;
+    if (likeNames.has(o.name.toLowerCase())) likes.push(o);
+    else if (o.grp===tool.grp) sameG.push(o);
+    else if (o.category===tool.category) sameC.push(o);
     else rest.push(o);
   });
-  return shuffle(likes).concat(shuffle(same), shuffle(rest)).slice(0, n);
+  return shuffle(likes).concat(shuffle(sameG), shuffle(sameC), shuffle(rest)).slice(0, n);
 }
-function optionLabels(kind, tools, correct){
-  if (kind==='looks'){
-    return tools.map(t=>({id:t.id, name:t.name, text: t.looksAt ? (t.looksAt+(t.plain?(' — '+t.plain):'')) : t.plain, ok:t.id===correct.id}));
-  }
+function nameChoices(tools, correct){
   return tools.map(t=>({id:t.id, name:t.name, text:t.name, ok:t.id===correct.id}));
 }
-function pairSentences(tie){
-  return String(tie||'').split(/(?<=[.;])\s+/).map(s=>s.trim()).filter(Boolean);
+const TOOL_SNIP_PROMPTS=[
+  'An analyst pastes this from a terminal or console. Which tool produced it?',
+  'This turned up in an incident ticket. Which tool produced it?',
+  'You are handed this output with no header. Which tool produced it?'
+];
+function makeSnipItem(tool, pool){
+  if (!tool.snip) return null;
+  const d=pickDistractors(tool, pool, 3);
+  if (d.length<3) return null;
+  const prompt=tool.snipPrompt || TOOL_SNIP_PROMPTS[(tool.id.length+tool.id.charCodeAt(0))%TOOL_SNIP_PROMPTS.length];
+  return {type:'snip', toolId:tool.id, prompt, snip:tool.snip, choices:shuffle(nameChoices([tool].concat(d), tool))};
 }
-function uniquePairPrompt(pair, tool){
-  const parts=pairSentences(pair.tie);
-  const unique=parts.filter(s=> nameHits(s, tool.name) && pair.names.filter(n=>n!==tool.name && nameHits(s,n)).length===0);
-  if (unique.length) return unique[0];
-  const any=parts.filter(s=> nameHits(s, tool.name));
-  return any[0] || '';
+function makeEvItem(tool, pool){
+  if (!tool.ev) return null;
+  const d=pickDistractors(tool, pool, 3);
+  if (d.length<3) return null;
+  return {type:'ev', toolId:tool.id, prompt:tool.ev+' Which tool would you reach for?', choices:shuffle(nameChoices([tool].concat(d), tool))};
 }
-function makeWhichItem(tool, universe){
-  const distractors=pickDistractors(tool, universe, 3);
-  if (distractors.length<3) return null;
-  const clues=(tool.clues&&tool.clues.length) ? tool.clues.join(', ') : '';
-  const lines=[];
-  if (clues) lines.push('Clues: '+clues+'.');
-  if (tool.looksAt) lines.push('It looks at: '+tool.looksAt+'.');
-  if (tool.mode) lines.push('Active / passive: '+tool.mode+'.');
-  if (!lines.length) return null;
-  const choices=shuffle(optionLabels('which', [tool].concat(distractors), tool));
-  return {type:'which', toolId:tool.id, prompt:lines.join(' ')+' Which tool?', choices};
+function tieEntries(tool, pool){
+  return (tool.look||[]).map(l=>{
+    const o=pool.find(p=>p.name.toLowerCase()===l.name.toLowerCase());
+    return (o && o.id!==tool.id && l.q) ? {l, o} : null;
+  }).filter(Boolean);
 }
-function makeLooksItem(tool, universe){
-  if (!tool.looksAt && !tool.plain) return null;
-  const distractors=pickDistractors(tool, universe.filter(t=> (t.looksAt||t.plain) && (t.looksAt||t.plain)!==(tool.looksAt||tool.plain)), 3);
-  if (distractors.length<3) return null;
-  const choices=shuffle(optionLabels('looks', [tool].concat(distractors), tool));
-  return {type:'looks', toolId:tool.id, prompt:tool.name+' — What does it look at / what\'s it for?', choices};
+function makeTieItem(tool, pool){
+  const es=tieEntries(tool, pool);
+  if (!es.length) return null;
+  const e=shuffle(es)[0];
+  return {type:'tie', toolId:tool.id, otherId:e.o.id, diff:e.l.diff,
+    prompt:'These two are easy to mix up. Which one '+e.l.q+'?',
+    choices:shuffle(nameChoices([tool, e.o], tool))};
 }
-function makePairItem(tool, universe){
-  const pair=TOOL_BANK.pairs.find(p=> p.names.includes(tool.name) && uniquePairPrompt(p, tool));
-  if (!pair) return null;
-  const promptText=uniquePairPrompt(pair, tool);
-  const inPair=pair.names.map(toolByName).filter(t=>t && universe.some(u=>u.id===t.id) && t.id!==tool.id);
-  const need=Math.max(0, 3-inPair.length);
-  const extra=pickDistractors(tool, universe.filter(t=>!inPair.some(p=>p.id===t.id)), need);
-  const opts=[tool].concat(inPair, extra).slice(0,4);
-  if (opts.length<4) return null;
-  const choices=shuffle(optionLabels('which', opts, tool));
-  return {type:'pair', toolId:tool.id, pairLabel:pair.label, pairTie:pair.tie, prompt:'Commonly confused: '+pair.label+'. Which tool does this describe? '+promptText, choices};
+const TOOL_FILL_DEFS=[
+  {key:'reads', label:'What it reads', get:t=>t.reads},
+  {key:'how', label:'How it works', get:t=>t.how},
+  {key:'ph', label:'IR phase', get:t=>phaseLabel(t.ph)},
+  {key:'out', label:'What it outputs', get:t=>t.out}
+];
+function makeFillItem(tool, pool){
+  if (!tool.reads) return null;
+  const defs=shuffle(TOOL_FILL_DEFS).slice(0,3);
+  defs.sort((a,b)=> TOOL_FILL_DEFS.indexOf(a)-TOOL_FILL_DEFS.indexOf(b));
+  const order=pickDistractors(tool, pool, 99, true);
+  const fields=[];
+  for (const d of defs){
+    const correct=d.get(tool);
+    const seen=new Set([correct]);
+    const wrong=[];
+    for (const o of order){
+      const v=d.get(o);
+      if (!v || seen.has(v)) continue;
+      if (d.key==='ph' && String(o.ph).split('').some(c=>String(tool.ph).includes(c))) continue;
+      seen.add(v); wrong.push({text:v, ok:false, owner:o.name});
+      if (wrong.length>=2) break;
+    }
+    if (wrong.length<2) return null;
+    fields.push({key:d.key, label:d.label, choices:shuffle([{text:correct, ok:true, owner:tool.name}].concat(wrong))});
+  }
+  return {type:'fill', toolId:tool.id, prompt:'Pick the right value for every field.', fields};
+}
+function toolItemKey(item){
+  if (item.type==='fill') return 'fill|'+item.toolId+'|'+item.fields.map(f=>f.key).join(',');
+  return item.type+'|'+item.toolId+'|'+(item.otherId||'');
 }
 function buildToolDrill(opts){
   const universe=toolUniverse(opts);
-  if (universe.length<4) return {error:'Not enough tools in this filter for a 4-option drill. Broaden the category or include extra tools.'};
+  const pool=toolPool(opts);
+  if (universe.length<1 || pool.length<4) return {error:'Not enough tools in this filter for a 4-option drill. Broaden the category or include extra tools.'};
   let focus=universe;
   if (opts.weak){
     focus=weakToolTargets(universe);
     if (!focus.length) return {error:'No missed tools yet in this filter. Run a drill first, then Weak tools will use the ones you missed.'};
   }
-  const makers=opts.weak
-    ? [makeWhichItem, makePairItem, makeLooksItem]
-    : [makeWhichItem, makeLooksItem, makePairItem];
-  const items=[];
-  const used=new Set();
-  let guard=0;
+  const makers=[makeSnipItem, makeEvItem, makeTieItem, makeFillItem];
+  const items=[], used=new Set();
   const want = opts.count==='all' ? Math.max(focus.length, 10) : Math.max(1, Number(opts.count)||10);
-  // round-robin tools and types
   const queue=shuffle(focus.slice());
-  let qi=0, mi=0;
-  while (items.length<want && guard++<800){
-    const tool=queue[qi % queue.length];
-    qi++;
-    const maker=makers[mi % makers.length];
-    mi++;
-    const item=maker(tool, universe);
-    if (!item) continue;
-    const key=item.type+'|'+item.toolId+'|'+(item.prompt||'');
-    if (used.has(key)) continue;
-    used.add(key);
-    items.push(item);
-    if (opts.count==='all' && items.length>=focus.length*3) break;
+  let qi=0, mi=0, guard=0;
+  while (items.length<want && guard++<1500){
+    const tool=queue[qi++ % queue.length];
+    const start=mi++ % makers.length;
+    for (let k=0;k<makers.length;k++){
+      const it=makers[(start+k)%makers.length](tool, pool);
+      if (!it) continue;
+      const key=toolItemKey(it);
+      if (used.has(key)) continue;
+      used.add(key); items.push(it); break;
+    }
   }
   if (!items.length) return {error:'Could not build questions from this filter.'};
-  return {items: items.slice(0, want), opts, universe};
+  return {items, opts, universe};
 }
-function toolWrongWhy(t){
-  if (!t) return '';
-  const bits=[t.plain, t.looksAt?('It looks at '+t.looksAt+(t.mode?(' ('+t.mode+')'):'')+'.'):''].filter(Boolean);
-  return bits.join(' ');
+function toolTellApart(o, t){
+  const a=(o.look||[]).find(l=>l.name.toLowerCase()===t.name.toLowerCase());
+  const b=(t.look||[]).find(l=>l.name.toLowerCase()===o.name.toLowerCase());
+  return (a&&a.diff) || (b&&b.diff) || '';
+}
+function toolWrongWhy(o, t){
+  if (!o) return '';
+  return [o.job, o.reads?('It reads: '+o.reads+'.'):'', t?toolTellApart(o,t):''].filter(Boolean).join(' ');
 }
 function toolRightWhy(t, item){
   if (!t) return '';
-  const bits=[];
-  if (t.plain) bits.push(t.plain);
-  if (t.looksAt) bits.push('It looks at '+t.looksAt+(t.mode?(' ('+t.mode+')'):'')+'.');
-  if (item && item.pairTie) bits.push(item.pairTie);
-  else if (t.vs) bits.push(t.vs);
+  const bits=[t.job, 'It reads: '+t.reads+'.', t.how+'.'];
+  if (item && item.diff) bits.push(item.diff);
+  else if (item && (item.type==='ev'||item.type==='snip') && t.clues && t.clues.length) bits.push('Clue words: '+t.clues.join(', ')+'.');
   return bits.join(' ');
 }
+function toolNoteFor(t){ return notes.find(n=>!n.questionId && n.title===t.name && (n.tags||[]).includes('tool')); }
 function openToolNote(tool){
   if (!tool) return;
-  const eli5=[tool.plain, tool.looksAt?('Looks at: '+tool.looksAt):'', tool.mode?('Active / passive: '+tool.mode):'', tool.vs].filter(Boolean).join('\n');
+  const eli5=[tool.job, tool.reads?('Reads: '+tool.reads):'', tool.how?('How: '+tool.how):'', tool.look&&tool.look[0]?tool.look[0].diff:''].filter(Boolean).join('\n');
   openNoteSheet({title:tool.name, tags:['tool'], eli5});
+}
+function toolSchemaHtml(t){
+  const phs=IR_PHASES.filter(x=>String(t.ph).includes(x.k)).map(x=>`<span class="chip ph-${x.id}">${x.label}</span>`).join(' ');
+  const row=(k,v)=>`<div class="schema-row"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  return `<div class="schema">
+    ${row('Job', esc(t.job))}
+    ${row('What it reads', esc(t.reads))}
+    ${row('How it works', esc(t.how))}
+    ${row('IR phase', phs)}
+    ${row('What it outputs', esc(t.out))}
+    ${row('Clue words', (t.clues||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join(''))}
+    ${row('Look-alikes', (t.look||[]).map(l=>`<div class="vs-item"><b>vs ${esc(l.name)}</b>${esc(l.diff)}</div>`).join(''))}
+  </div>`;
+}
+function toolTags(t){
+  return `<span class="tag">${t.official?'Official':'Extra'}</span> <span class="tag">${esc(toolCatLabel(t.category))}</span>`;
 }
 function renderToolHub(){
   const view=beginAuxView('Tool Drill');
@@ -20584,7 +20957,7 @@ function renderToolHub(){
   const cats=[{id:'all',label:'All'}].concat(TOOL_BANK.categories.filter(c=> c.id!=='extra' || !toolDrillOpts.officialOnly));
   view.appendChild(el(`<div class="card">
     <h2 style="margin-top:0">Tool Drill</h2>
-    <p class="muted">Match the tool to the scenario by its input, whether it is active or passive, and whether the job is to detect, analyze, or respond. Named tools come from the official CS0-004 objectives.</p>
+    <p class="muted">Name the tool from its output, from the evidence you have, or from one tie-breaker detail, and fill in a tool's card. Named tools come from the official CS0-004 objectives.</p>
     <div class="kpis">
       <div class="kpi"><b>${uni.filter(t=>t.official).length}</b><span class="muted">Official tools</span></div>
       <div class="kpi"><b>${seen}</b><span class="muted">Tools practiced</span></div>
@@ -20605,6 +20978,7 @@ function renderToolHub(){
       <button type="button" class="btn primary" id="toolDrillGo">Start drill</button>
       <button type="button" class="btn" id="toolDrillWeak" ${weakN?'':'disabled'}>Weak tools${weakN?` (${weakN})`:''}</button>
       <button type="button" class="btn" id="toolCardsBtn">Tool cards</button>
+      <button type="button" class="btn" id="toolMatrixBtn">Tool Matrix</button>
     </div>
   </div>`));
   $('#toolHubBack').onclick=goHome;
@@ -20614,34 +20988,42 @@ function renderToolHub(){
   $('#toolDrillGo').onclick=()=> startToolDrill({weak:false});
   $('#toolDrillWeak').onclick=()=> startToolDrill({weak:true});
   $('#toolCardsBtn').onclick=()=> renderToolCards();
+  $('#toolMatrixBtn').onclick=()=> renderToolMatrix();
 }
 function startToolDrill(extra){
   const built=buildToolDrill(Object.assign({}, toolDrillOpts, extra||{}));
   if (built.error){ alert(built.error); return; }
-  toolDrill={items:built.items, idx:0, answers:[], weak:!!(extra&&extra.weak)};
+  toolDrill={items:built.items, idx:0, answers:[], draft:{}, weak:!!(extra&&extra.weak)};
   if (typeof window!=='undefined') window.toolDrill=toolDrill;
   renderToolQuestion();
 }
+const TOOL_TYPE_LABEL={snip:'Which tool made this?', ev:'Which tool would you reach for?', tie:'Tie-breaker', fill:'Fill in the card'};
 function renderToolQuestion(){
   if (!toolDrill || !toolDrill.items.length){ renderToolHub(); return; }
   const view=beginAuxView('Tool Drill');
   const i=toolDrill.idx;
   const item=toolDrill.items[i];
-  const tool=toolById(item.toolId);
   const answered=toolDrill.answers[i];
+  const tool=toolById(item.toolId);
+  const fill=item.type==='fill';
+  const head=fill
+    ? `<h3 class="card-title" style="margin:0 0 4px">${esc(tool.name)} ${toolTags(tool)}</h3><p class="stem" style="margin-bottom:10px">${esc(item.prompt)}</p>`
+    : `<div class="stem">${esc(item.prompt)}</div>${item.snip?`<pre class="logbox toolsnip">${esc(item.snip)}</pre>`:''}`;
   view.appendChild(el(`<div class="card" id="toolDrillQ" data-tool="${esc(item.toolId)}" data-type="${esc(item.type)}">
-    <p class="muted" style="margin:0 0 8px">Question ${i+1} of ${toolDrill.items.length}${item.type==='pair'?' · Tie-breaker':item.type==='looks'?' · What it looks at':' · Which tool?'}${toolDrill.weak?' · Weak tools':''}</p>
-    <div class="stem">${esc(item.prompt)}</div>
+    <p class="muted" style="margin:0 0 8px">Question ${i+1} of ${toolDrill.items.length} · ${TOOL_TYPE_LABEL[item.type]||''}${toolDrill.weak?' · Weak tools':''}</p>
+    ${head}
     <div id="toolOpts"></div>
     <div id="toolFeedback" class="tool-fb ${answered?'':'hidden'}"></div>
     <div class="toolbar" style="margin-top:12px">
       <button type="button" class="btn" id="toolQBack">Back</button>
+      ${fill&&!answered?'<button type="button" class="btn primary" id="toolFillCheck" disabled>Check</button>':''}
       <button type="button" class="btn primary hidden" id="toolQNext">${i===toolDrill.items.length-1?'See results':'Next'}</button>
     </div>
   </div>`));
   $('#toolQBack').onclick=()=> renderToolHub();
   const host=$('#toolOpts');
-  item.choices.forEach((ch,ci)=>{
+  if (fill) renderFillFields(host, item, i, answered);
+  else item.choices.forEach((ch,ci)=>{
     const b=el(`<button type="button" class="tool-opt" data-ok="${ch.ok?'1':'0'}" data-id="${esc(ch.id)}"><b>${String.fromCharCode(65+ci)}.</b> ${esc(ch.text)}</button>`);
     if (answered){
       b.classList.add('revealed');
@@ -20652,12 +21034,48 @@ function renderToolQuestion(){
     }
     host.appendChild(b);
   });
-  if (answered) paintToolFeedback(item, answered.pick);
+  if (answered) (fill?paintFillFeedback:paintToolFeedback)(item, answered);
   $('#toolQNext').onclick=()=>{
     if (toolDrill.idx>=toolDrill.items.length-1) renderToolResults();
     else { toolDrill.idx++; renderToolQuestion(); }
   };
   if (answered) $('#toolQNext').classList.remove('hidden');
+}
+function renderFillFields(host, item, i, answered){
+  const draft=(toolDrill.draft[i]=toolDrill.draft[i]||{});
+  item.fields.forEach(f=>{
+    const g=el(`<div class="fill-field"><div class="fill-label">${esc(f.label)}</div><div class="options"></div></div>`);
+    const box=g.querySelector('.options');
+    f.choices.forEach((ch,ci)=>{
+      const b=el(`<button type="button" class="tool-opt fill-opt" data-f="${esc(f.key)}" data-ok="${ch.ok?'1':'0'}"><b>${String.fromCharCode(65+ci)}.</b> ${esc(ch.text)}</button>`);
+      if (answered){
+        b.disabled=true; b.classList.add('revealed');
+        if (answered.picks[f.key]===ci && !ch.ok) b.classList.add('picked','wrong');
+      } else {
+        if (draft[f.key]===ci) b.classList.add('selected');
+        b.onclick=()=>{
+          draft[f.key]=ci;
+          box.querySelectorAll('.fill-opt').forEach(x=>x.classList.remove('selected'));
+          b.classList.add('selected');
+          const chk=$('#toolFillCheck');
+          if (chk) chk.disabled=!item.fields.every(ff=>draft[ff.key]!==undefined);
+        };
+      }
+      box.appendChild(b);
+    });
+    host.appendChild(g);
+  });
+  const chk=$('#toolFillCheck');
+  if (chk){
+    chk.disabled=!item.fields.every(ff=>draft[ff.key]!==undefined);
+    chk.onclick=()=>{
+      const picks=Object.assign({}, draft);
+      const ok=item.fields.every(f=> f.choices[picks[f.key]] && f.choices[picks[f.key]].ok);
+      toolDrill.answers[i]={picks, ok};
+      recordToolResult(item.toolId, ok);
+      renderToolQuestion();
+    };
+  }
 }
 function answerToolItem(pickId){
   if (!toolDrill) return;
@@ -20668,18 +21086,23 @@ function answerToolItem(pickId){
   recordToolResult(item.toolId, ok);
   renderToolQuestion();
 }
-function paintToolFeedback(item, pickId){
+function toolNoteButton(tool){
+  const nb=$('#toolAddNote');
+  if (nb && tool){
+    if (toolNoteFor(tool)) nb.textContent='Edit note';
+    nb.onclick=()=> openToolNote(tool);
+  }
+}
+function paintToolFeedback(item, ans){
   const box=$('#toolFeedback');
   if (!box) return;
   const tool=toolById(item.toolId);
-  const picked=item.choices.find(c=>c.id===pickId);
-  const pickedTool=toolById(pickId);
-  const ok=!!(picked && picked.ok);
+  const pickId=ans.pick;
+  const ok=!!ans.ok;
   const wrongList=item.choices.filter(c=>!c.ok).map(c=>{
     const t=toolById(c.id);
-    const why=toolWrongWhy(t) || c.text;
     const mine=(c.id===pickId)?' (your pick)':'';
-    return `<li><b>${esc(t?t.name:c.text)}${mine}:</b> ${esc(why)}</li>`;
+    return `<li><b>${esc(c.name)}${mine}:</b> ${esc(toolWrongWhy(t, tool))}</li>`;
   }).join('');
   box.classList.remove('hidden');
   box.innerHTML=`
@@ -20693,13 +21116,39 @@ function paintToolFeedback(item, pickId){
         <ul class="why-wrong">${wrongList}</ul>
       </div>
     </div>
-    <div class="toolbar" style="margin-top:10px"><button type="button" class="btn note-btn" id="toolAddNote">Add note</button></div>`;
-  const nb=$('#toolAddNote');
-  if (nb && tool){
-    const exists=notes.find(n=>!n.questionId && n.title===tool.name && (n.tags||[]).includes('tool'));
-    if (exists) nb.textContent='Edit note';
-    nb.onclick=()=> openToolNote(tool);
-  }
+    <div class="toolbar" style="margin-top:10px"><button type="button" class="btn note-btn" id="toolAddNote">Add note</button><button type="button" class="btn" id="toolOpenCard">Open card</button></div>`;
+  toolNoteButton(tool);
+  $('#toolOpenCard').onclick=()=> renderToolDetail(item.toolId, 'drill');
+  $('#toolQNext').classList.remove('hidden');
+}
+function paintFillFeedback(item, ans){
+  const box=$('#toolFeedback');
+  if (!box) return;
+  const tool=toolById(item.toolId);
+  const nOk=item.fields.filter(f=> f.choices[ans.picks[f.key]] && f.choices[ans.picks[f.key]].ok).length;
+  const lis=item.fields.map(f=>{
+    const right=f.choices.find(c=>c.ok);
+    const wrongs=f.choices.filter(c=>!c.ok).map(c=>{
+      const mine=(f.choices[ans.picks[f.key]]===c)?' (your pick)':'';
+      return `<br>“${esc(c.text)}” is ${esc(c.owner)}'s${mine}, not ${esc(tool.name)}'s.`;
+    }).join('');
+    return `<li><b>${esc(f.label)}:</b> ${esc(right.text)}${wrongs}</li>`;
+  }).join('');
+  box.classList.remove('hidden');
+  box.innerHTML=`
+    <div class="banner ${ans.ok?'ok':'bad'}"><span>${ans.ok?'Correct':'Incorrect'} · ${nOk}/${item.fields.length} fields</span><span>${esc(tool.name)}</span></div>
+    <div class="explainer">
+      <div class="hd">Answer review</div>
+      <div class="bd">
+        <h4>The right values:</h4>
+        <ul class="why-wrong">${lis}</ul>
+        <h4>Tell it apart:</h4>
+        ${esc((tool.look&&tool.look[0])?tool.look[0].diff:tool.job)}
+      </div>
+    </div>
+    <div class="toolbar" style="margin-top:10px"><button type="button" class="btn note-btn" id="toolAddNote">Add note</button><button type="button" class="btn" id="toolOpenCard">Open card</button></div>`;
+  toolNoteButton(tool);
+  $('#toolOpenCard').onclick=()=> renderToolDetail(item.toolId, 'drill');
   $('#toolQNext').classList.remove('hidden');
 }
 function renderToolResults(){
@@ -20733,19 +21182,70 @@ function renderToolResults(){
     view.appendChild(list);
   }
 }
+function renderToolDetail(id, from){
+  const t=toolById(id);
+  if (!t){ renderToolHub(); return; }
+  const view=beginAuxView('Tool cards');
+  view.appendChild(el(`<div class="card" id="toolDetail" data-id="${esc(t.id)}">
+    <button type="button" class="btn schema-back" id="toolDetailBack">${from==='matrix'?'Back to matrix':from==='drill'?'Back to drill':'Back to cards'}</button>
+    <h2 class="card-title">${esc(t.name)} ${toolTags(t)}</h2>
+    ${toolSchemaHtml(t)}
+    <button type="button" class="btn note-btn" id="toolDetailNote" style="margin-top:12px;width:100%;min-height:44px">${toolNoteFor(t)?'Edit note':'Add note'}</button>
+  </div>`));
+  $('#toolDetailBack').onclick=()=>{
+    if (from==='matrix') renderToolMatrix();
+    else if (from==='drill' && toolDrill && toolDrill.items.length && !toolDrill.finished) renderToolQuestion();
+    else renderToolCards();
+  };
+  $('#toolDetailNote').onclick=()=> openToolNote(t);
+}
+function renderToolMatrix(){
+  const view=beginAuxView('Tool Matrix');
+  const list=toolPool(toolDrillOpts);
+  const card=el(`<div class="card" id="toolMatrix">
+    <button type="button" class="btn schema-back" id="toolMatrixBack">Back</button>
+    <h2 class="card-title">Tool Matrix</h2>
+    <p class="sub">Grouped by what the tool reads, tagged by IR phase. A tool can appear in more than one phase. Tap a tool to open its card.</p>
+    <label class="plan-done" style="margin-bottom:10px"><input type="checkbox" id="toolMatrixOfficial" ${toolDrillOpts.officialOnly?'checked':''} /> Official tools only</label>
+    <div class="legend">${IR_PHASES.map(p=>`<span class="lg"><i class="dot ph-${p.id}"></i> ${p.label}</span>`).join('')}</div>
+    <div id="toolMatrixBody"></div>
+  </div>`);
+  view.appendChild(card);
+  const body=card.querySelector('#toolMatrixBody');
+  TOOL_GROUPS.forEach(g=>{
+    const gt=list.filter(t=>t.grp===g.id);
+    if (!gt.length) return;
+    const sec=el(`<div class="mx-section" data-g="${g.id}"><div class="mx-h">${esc(g.label)} <span class="reads">· ${esc(g.sub)}</span></div></div>`);
+    IR_PHASES.forEach(p=>{
+      const ts=gt.filter(t=>String(t.ph).includes(p.k)).sort((a,b)=>a.name.localeCompare(b.name));
+      if (!ts.length) return;
+      const row=el(`<div class="mx-row"><div class="mx-phase">${p.label}</div><div class="mx-chips"></div></div>`);
+      const chips=row.querySelector('.mx-chips');
+      ts.forEach(t=>{
+        const b=el(`<button type="button" class="chip ph-${p.id}${t.official?'':' extra'}" data-id="${esc(t.id)}">${esc(t.name)}</button>`);
+        b.onclick=()=> renderToolDetail(t.id, 'matrix');
+        chips.appendChild(b);
+      });
+      sec.appendChild(row);
+    });
+    body.appendChild(sec);
+  });
+  $('#toolMatrixBack').onclick=()=> renderToolHub();
+  $('#toolMatrixOfficial').onchange=()=>{ toolDrillOpts.officialOnly=$('#toolMatrixOfficial').checked; if (toolDrillOpts.officialOnly && toolDrillOpts.category==='extra') toolDrillOpts.category='all'; renderToolMatrix(); };
+}
 function renderToolCards(){
   const view=beginAuxView('Tool cards');
   const q= (toolDrillOpts._cardQuery||'');
   const list=toolUniverse(toolDrillOpts).filter(t=>{
     if (!q) return true;
-    const hay=[t.name,t.plain,t.looksAt,t.mode,t.vs,(t.clues||[]).join(' ')].join(' ').toLowerCase();
+    const hay=[t.name,t.job,t.reads,t.how,t.out,(t.clues||[]).join(' '),(t.look||[]).map(l=>l.name+' '+l.diff).join(' ')].join(' ').toLowerCase();
     return hay.includes(q.toLowerCase());
   });
   const cats=[{id:'all',label:'All'}].concat(TOOL_BANK.categories.filter(c=> c.id!=='extra' || !toolDrillOpts.officialOnly));
   view.appendChild(el(`<div class="card">
     <h2 style="margin-top:0">Tool cards</h2>
-    <p class="muted">Tap a card to expand. Official tools only is ${toolDrillOpts.officialOnly?'on':'off'}.</p>
-    <div class="toolbar"><button type="button" class="btn" id="toolCardsBack">Back</button></div>
+    <p class="muted">Tap a card to expand it. Official tools only is ${toolDrillOpts.officialOnly?'on':'off'}.</p>
+    <div class="toolbar"><button type="button" class="btn" id="toolCardsBack">Back</button><button type="button" class="btn" id="toolCardsMatrix">Tool Matrix</button></div>
     <label class="field" style="margin-top:12px">Search<input id="toolCardSearch" type="search" placeholder="Search tools" value="${esc(q)}" /></label>
     <div class="filterbar" id="toolCardCat" style="margin-top:10px">
       ${cats.map(c=>`<button type="button" class="btn ${toolDrillOpts.category===c.id?'active':''}" data-c="${esc(c.id)}">${esc(c.label)}</button>`).join('')}
@@ -20753,6 +21253,7 @@ function renderToolCards(){
     <label class="plan-done" style="margin-top:10px"><input type="checkbox" id="toolCardOfficial" ${toolDrillOpts.officialOnly?'checked':''} /> Official tools only</label>
   </div>`));
   $('#toolCardsBack').onclick=()=> renderToolHub();
+  $('#toolCardsMatrix').onclick=()=> renderToolMatrix();
   $('#toolCardOfficial').onchange=()=>{ toolDrillOpts.officialOnly=$('#toolCardOfficial').checked; if (toolDrillOpts.officialOnly && toolDrillOpts.category==='extra') toolDrillOpts.category='all'; renderToolCards(); };
   view.querySelectorAll('#toolCardCat .btn').forEach(b=> b.onclick=()=>{ toolDrillOpts.category=b.getAttribute('data-c'); renderToolCards(); });
   let st=null;
@@ -20771,24 +21272,18 @@ function renderToolCards(){
   list.forEach(t=>{
     const s=toolStat(t.id);
     const seen=(s.right||0)+(s.wrong||0);
-    const cat=(TOOL_BANK.categories.find(c=>c.id===t.category)||{}).label||t.category;
     const card=el(`<div class="tool-card" data-id="${esc(t.id)}">
       <button type="button" class="tool-card-toggle" style="all:unset;display:block;width:100%;cursor:pointer">
         <div class="plan-day-hd">
           <b>${esc(t.name)}</b>
-          <span class="tag">${t.official?'Official':'Extra'}</span>
-          <span class="tag">${esc(cat)}</span>
-          ${t.mode?`<span class="tag">${esc(t.mode)}</span>`:''}
+          ${toolTags(t)}
           ${seen?`<span class="tag">${s.right} right · ${s.wrong} missed</span>`:''}
         </div>
-        <p class="muted" style="margin:6px 0 0">${esc(t.plain||t.looksAt||'')}</p>
+        <p class="muted" style="margin:6px 0 0">${esc(t.job||'')}</p>
       </button>
       <div class="body hidden">
-        ${t.looksAt?`<p><span class="plan-label">Looks at</span> ${esc(t.looksAt)}</p>`:''}
-        ${t.mode?`<p><span class="plan-label">Active / passive</span> ${esc(t.mode)}</p>`:''}
-        ${(t.clues&&t.clues.length)?`<p><span class="plan-label">Clues</span> ${esc(t.clues.join(', '))}</p>`:''}
-        ${t.vs?`<p><span class="plan-label">Tie-breaker</span> ${esc(t.vs)}</p>`:''}
-        <button type="button" class="btn note-btn" style="margin-top:8px">Add note</button>
+        ${toolSchemaHtml(t)}
+        <button type="button" class="btn note-btn" style="margin-top:10px">Add note</button>
       </div>
     </div>`);
     card.querySelector('.tool-card-toggle').onclick=()=>{
@@ -20797,6 +21292,26 @@ function renderToolCards(){
     card.querySelector('.note-btn').onclick=e=>{ e.preventDefault(); e.stopPropagation(); openToolNote(t); };
     box.appendChild(card);
   });
+}
+/* Self-check used by tests: schema complete and no authored stem leaks its answer. */
+function toolSchemaProblems(){
+  const out=[];
+  TOOL_BANK.tools.forEach(t=>{
+    ['job','reads','how','ph','out','ev','grp'].forEach(f=>{ if (!t[f]) out.push(t.id+': missing '+f); });
+    if (!t.clues || !t.clues.length) out.push(t.id+': missing clues');
+    if (!t.look || !t.look.length) out.push(t.id+': missing look-alikes');
+    (t.look||[]).forEach(l=>{ if (!l.diff || !l.q) out.push(t.id+': look-alike '+l.name+' missing detail'); });
+  });
+  return out;
+}
+function toolLeakReport(){
+  const pool=TOOL_BANK.tools;
+  const leaks=[]; let checked=0;
+  TOOL_BANK.tools.forEach(t=>{
+    const items=[makeEvItem(t,pool), makeSnipItem(t,pool)].concat(tieEntries(t,pool).map(e=>({type:'tie', toolId:t.id, prompt:'These two are easy to mix up. Which one '+e.l.q+'?'}))).filter(Boolean);
+    items.forEach(it=>{ checked++; toolLeaks(it).forEach(l=> leaks.push(t.id+' ['+it.type+']: '+l)); });
+  });
+  return {checked, leaks};
 }
 
 function findQuestion(id){ return ALL.find(q=>q.id===id) || null; }
