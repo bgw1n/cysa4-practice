@@ -143,6 +143,11 @@ input,select,textarea{font-size:16px} /* prevent iOS zoom */
 .bottombar{display:none}
 .topbar .title-full{display:inline}
 .topbar .title-short{display:none}
+.buildver{text-align:center;font-size:12px;line-height:1.4;color:var(--muted);margin:14px 0 6px;opacity:.85;word-break:break-word}
+.menu-panel .buildver{margin:4px 10px 6px;font-size:11px;text-align:left}
+.home-top-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:44px;height:44px;min-width:44px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.home-top-btn.hidden{display:none !important}
+.home-top-btn:active{background:rgba(255,255,255,.15)}
 .topbar-menu{display:none;position:relative}
 .topbar-menu .menu-panel{
   display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:160px;
@@ -499,6 +504,7 @@ button.chip{cursor:pointer}
 <body>
 <div class="app" id="app">
   <div class="topbar">
+    <button type="button" class="home-top-btn hidden" id="homeTopBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></button>
     <h1><span class="title-full">CompTIA CySA+ CS0-004 Practice</span><span class="title-short">CySA+ CS0-004</span></h1>
     <span class="pill" id="modePill">Home</span>
     <span class="pill timer hidden" id="timerPill">165:00</span>
@@ -517,6 +523,7 @@ button.chip{cursor:pointer}
         <button type="button" class="btn" id="reportsBtnMobile">Reported issues</button>
         <button type="button" class="btn hidden" id="reviewBtnMobile">Review & Submit</button>
         <button type="button" class="btn hidden" id="endBtnMobile">End / Submit</button>
+        <div class="buildver">v2.0.0 · Dec 9, 2026 7:47 AM ET</div>
       </div>
     </div>
   </div>
@@ -24205,6 +24212,7 @@ function renderHome(){
       renderHome();
     } catch { alert('Could not import that file. It should be a history JSON export from this app.'); }
   };
+  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.0 · Dec 9, 2026 7:47 AM ET</div>`));
 }
 function histCard(h, idx){
   const b=el(`<button type="button" class="hist-item">
@@ -26125,6 +26133,26 @@ document.addEventListener('keydown', (e)=>{
     if (it.q.type==='single'){ it.user=[n-1]; renderExam(); }
   }
 });
+
+// Global Home button: shown on every non-home screen; hidden on home.
+function syncHomeTopBtn(){
+  const b=$('#homeTopBtn'); if(!b) return;
+  b.classList.toggle('hidden', $('#modePill').textContent.trim()==='Home');
+}
+// true when leaving would throw away an unfinished exam, drill, or scenario
+function homeLeaveNeedsConfirm(){
+  if (state && state.items) return true;
+  if (document.querySelector('#toolDrillQ')) return true;
+  if (document.querySelector('#scenQ')) return true;
+  return false;
+}
+$('#homeTopBtn').onclick = ()=>{
+  $('#topMenu').classList.remove('open');
+  if (homeLeaveNeedsConfirm() && !confirm("Leave and go home? This session's progress will be lost")) return;
+  goHome();
+};
+new MutationObserver(syncHomeTopBtn).observe($('#modePill'), {childList:true, characterData:true, subtree:true});
+syncHomeTopBtn();
 
 renderHome();
 </script>
