@@ -502,6 +502,64 @@ button.chip{cursor:pointer}
   .scen-setup summary{min-height:32px;display:flex;align-items:center}
   #scenQ .scen-opt{margin:8px 0}
 }
+
+/* PBQ review redesign (v2.0.2) */
+.pr-review{overflow-wrap:anywhere}
+.pr-body{padding:12px 10px}
+.pr-sec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.pr-sec h4,.pr-cpexp h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--brand2)}
+.pr-sec p,.pr-cpexp p{margin:4px 0;font-size:14px;line-height:1.55}
+.pr-sec.tip{border-color:rgba(201,151,0,.5)} .pr-sec.tip h4{color:var(--flag)}
+.pr-sec.ref p{color:var(--muted);font-size:12.5px}
+.pr-list{margin:4px 0 0;padding-left:0;list-style:none}
+ol.pr-list{counter-reset:prn}
+.pr-list li{position:relative;padding-left:1.2em;margin:6px 0;font-size:14px;line-height:1.5}
+ul.pr-list li::before{content:"•";position:absolute;left:0;color:var(--brand2);font-weight:700}
+ol.pr-list li{counter-increment:prn;padding-left:1.8em}
+ol.pr-list li::before{content:counter(prn) ".";position:absolute;left:0;color:var(--brand2);font-weight:700}
+.pr-cp{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;background:var(--bg);margin:12px 0;overflow:hidden}
+.pr-cp.ok{border-left-color:var(--ok)} .pr-cp.bad{border-left-color:var(--bad)} .pr-cp.mid{border-left-color:var(--accent)} .pr-cp.na{border-left-color:var(--brand2)}
+.pr-cph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:var(--soft);border-bottom:1px solid var(--line)}
+.pr-cpn{font-weight:800;font-size:14px}
+.pr-kind{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.pr-pts{margin-left:auto;font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 9px;background:var(--panel)}
+.pr-pts.ok{color:var(--ok)} .pr-pts.bad{color:var(--bad)} .pr-pts.mid{color:var(--flag)}
+.pr-prompt{margin:10px 12px 6px;font-size:14px;font-weight:600;line-height:1.45}
+.pr-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;font-size:12px;font-weight:800;flex:0 0 auto;margin-right:4px;vertical-align:-3px}
+.pr-mark.ok{background:rgba(10,122,62,.14);color:var(--ok)} .pr-mark.bad{background:rgba(176,0,32,.12);color:var(--bad)}
+[data-theme=dark] .pr-mark.ok{background:rgba(61,214,140,.18)} [data-theme=dark] .pr-mark.bad{background:rgba(255,107,122,.18)}
+.pr-lbl{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.pr-lbl.pr-head{font-size:11.5px;margin-bottom:4px}
+.pr-choice,.pr-rows,.pr-order,.pr-lines,.pr-legend{margin-left:12px;margin-right:12px}
+.pr-legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.pr-none{margin:4px 0 6px;font-size:13px;font-style:italic;color:var(--muted)}
+.pr-pick{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13.5px;background:var(--panel)}
+.pr-pick.ok{border-color:rgba(10,122,62,.4)} .pr-pick.bad{border-color:rgba(176,0,32,.35)}
+.pr-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:var(--panel)}
+.pr-row.ok{border-left:3px solid var(--ok)} .pr-row.bad{border-left:3px solid var(--bad)}
+.pr-item{font-size:14px;display:flex;align-items:center;margin-bottom:4px}
+.pr-kv{margin-top:4px;font-size:13.5px;line-height:1.45;padding-left:26px}
+.pr-badtxt{color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(176,0,32,.5)}
+.pr-oktxt{color:var(--ok)} .pr-muted{color:var(--muted);font-style:italic}
+.pr-order{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr-order.single{grid-template-columns:1fr}
+.pr-order ol{margin:0;padding-left:0;list-style:none;counter-reset:pro}
+.pr-order li{counter-increment:pro;display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 4px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:5px 0;font-size:13px;line-height:1.4;background:var(--panel)}
+.pr-order li::before{content:counter(pro) ".";font-weight:800;color:var(--brand2);margin-right:2px}
+.pr-order li.ok{border-color:rgba(10,122,62,.4)} .pr-order li.bad{border-color:rgba(176,0,32,.4)}
+.pr-order li>span:not(.pr-mark):not(.pr-note){flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.pr-note{flex:1 0 100%;font-size:11.5px;color:var(--bad);padding-left:40px}
+.pr-lines{border:1px solid var(--line);border-radius:8px;background:#111827;overflow:hidden}
+.pr-line{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.06);font:11.5px/1.45 var(--mono);color:#dbe5f1}
+.pr-line:last-child{border-bottom:0}
+.pr-line .n{color:#8aa0bb;text-align:right}
+.pr-line .txt{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.pr-line.hit{background:rgba(61,214,140,.10)} .pr-line.miss{background:rgba(240,192,64,.12)} .pr-line.extra{background:rgba(255,107,122,.12)}
+.pr-chip{display:inline-block;font:700 10.5px/1.3 var(--sans);border-radius:999px;padding:2px 7px;border:1px solid;white-space:nowrap}
+.pr-line .pr-chip{grid-column:2;justify-self:start;margin-top:2px}
+.pr-chip.hit{color:#3dd68c;border-color:rgba(61,214,140,.5)} .pr-chip.miss{color:#f0c040;border-color:rgba(240,192,64,.55)} .pr-chip.extra{color:#ff6b7a;border-color:rgba(255,107,122,.55)}
+.pr-cpexp{margin:10px 12px 12px;padding:9px 10px;border-radius:8px;background:var(--panel);border:1px dashed var(--line)}
+@media (max-width:600px){ .pr-order{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -526,7 +584,7 @@ button.chip{cursor:pointer}
         <button type="button" class="btn" id="reportsBtnMobile">Reported issues</button>
         <button type="button" class="btn hidden" id="reviewBtnMobile">Review & Submit</button>
         <button type="button" class="btn hidden" id="endBtnMobile">End / Submit</button>
-        <div class="buildver">v2.0.1 · Dec 10, 2026 9:23 PM ET</div>
+        <div class="buildver">v2.0.2 · Dec 10, 2026 10:56 PM ET</div>
       </div>
     </div>
   </div>
@@ -27191,7 +27249,7 @@ function renderHome(){
       renderHome();
     } catch { alert('Could not import that file. It should be a history JSON export from this app.'); }
   };
-  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.1 · Dec 10, 2026 9:23 PM ET</div>`));
+  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.2 · Dec 10, 2026 10:56 PM ET</div>`));
 }
 function histCard(h, idx){
   const b=el(`<button type="button" class="hist-item">
@@ -27744,12 +27802,147 @@ function formatPBQAnswer(q){
     return 'CP'+(i+1);
   }).join('\n');
 }
+// ---- PBQ review (v2.0.2): one card per checkpoint, structured answers, per-checkpoint explanations ----
+const PBQ_KIND_LABEL={choice:'Multiple choice',match:'Matching',order:'Ordering',lines:'Select log lines'};
+function pbqSplitSections(e){
+  const keys=[['correct',/^Why this is correct:[ \t]*/m],['wrong',/^Why the others are wrong:[ \t]*/m],['tip',/^Exam tip \/ key takeaway:[ \t]*/m],['ref',/^Reference:[ \t]*/m]];
+  const pos=keys.map(([k,re])=>{const m=re.exec(e);return m?[k,m.index,m.index+m[0].length]:null;}).filter(Boolean).sort((a,b)=>a[1]-b[1]);
+  const out={};
+  pos.forEach(([k,,e2],i)=>{ out[k]=e.slice(e2, i+1<pos.length?pos[i+1][1]:undefined).trim(); });
+  if (!pos.length) out.correct=String(e||'').trim();
+  return out;
+}
+function pbqSplitCheckpoints(text,n){
+  text=String(text||'');
+  const re=/(^|\s)Checkpoint\s+(\d+):\s*/g; const marks=[]; let m;
+  while((m=re.exec(text))) marks.push({n:+m[2],start:m.index,body:m.index+m[0].length});
+  const r={intro:text.trim(),cps:{},kind:'none'};
+  if(!marks.length) return r;
+  r.intro=text.slice(0,marks[0].start).trim();
+  marks.forEach((mk,i)=>{ r.cps[mk.n]=text.slice(mk.body,i+1<marks.length?marks[i+1].start:undefined).trim(); });
+  const nums=marks.map(x=>x.n);
+  if (marks.length===n && nums.every((x,i)=>x===i+1)) r.kind='per-task';
+  else if (n===1) r.kind='item-level';
+  else { r.kind='fallback'; r.intro=text.trim(); }
+  return r;
+}
+function pbqRich(t){
+  const lines=String(t||'').split('\n').map(l=>l.trim()).filter(Boolean);
+  let html='', buf=[], list=null;
+  const flushList=()=>{ if(list){ html+='<'+list.tag+' class="pr-list">'+list.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</'+list.tag+'>'; list=null; } };
+  const flushP=()=>{ if(buf.length){ html+='<p>'+esc(buf.join(' '))+'</p>'; buf=[]; } };
+  for(const l of lines){
+    if(/^•/.test(l)){ flushP(); if(!list||list.tag!=='ul'){ flushList(); list={tag:'ul',items:[]}; } list.items.push(l.replace(/^•\s*/,'')); }
+    else if(/^\d+(st|nd|rd|th)?[.:)]\s/.test(l)){ flushP(); if(!list||list.tag!=='ol'){ flushList(); list={tag:'ol',items:[]}; } list.items.push(l.replace(/^\d+(st|nd|rd|th)?[.:)]\s*/,'')); }
+    else { flushList(); buf.push(l); }
+  }
+  flushList(); flushP(); return html;
+}
+function pbqTaskScore(t,ua){
+  const p=t.points||1;
+  if (t.kind==='choice') return ua===t.answer?p:0;
+  if (t.kind==='lines'){ const want=new Set(t.answer), got=new Set(Array.isArray(ua)?ua:[]); let hit=0; for(const x of want) if(got.has(x)) hit++; const extra=[...got].filter(x=>!want.has(x)).length; return Math.min(p,Math.max(0,hit-Math.floor(extra/2))); }
+  if (t.kind==='match'){ const map=(ua&&typeof ua==='object')?ua:{}; return t.items.filter(it=>map[it.id]===it.answer).length; }
+  if (t.kind==='order'){ const arr=Array.isArray(ua)?ua:[]; return t.items.filter(it=>arr.indexOf(it.id)===it.answer).length; }
+  return 0;
+}
+function pbqTaskAnswered(t,ua){
+  if (t.kind==='choice') return ua!=null;
+  if (t.kind==='lines') return Array.isArray(ua) && ua.length>0;
+  if (t.kind==='match') return !!ua && typeof ua==='object' && t.items.some(it=>ua[it.id]);
+  if (t.kind==='order') return Array.isArray(ua) && ua.length>0;
+  return ua!=null;
+}
+const prMark=ok=>`<span class="pr-mark ${ok?'ok':'bad'}" aria-label="${ok?'correct':'incorrect'}">${ok?'✓':'✗'}</span>`;
+function pbqAnswerView(t,ua,answersOnly){
+  const answered=answersOnly || pbqTaskAnswered(t,ua);
+  const none=answersOnly?'':`<p class="pr-none">No answer</p>`;
+  if (t.kind==='choice'){
+    const L=i=>(i==null||!t.options[i])?'(blank)':String.fromCharCode(65+i)+'. '+t.options[i];
+    if (answersOnly) return `<div class="pr-choice"><div class="pr-pick ok"><span class="pr-lbl">Correct answer</span><span>${prMark(true)} ${esc(L(t.answer))}</span></div></div>`;
+    const ok=answered && ua===t.answer;
+    return `<div class="pr-choice">`+(answered?`<div class="pr-pick ${ok?'ok':'bad'}"><span class="pr-lbl">Your answer</span><span>${prMark(ok)} ${esc(L(ua))}</span></div>`:none)+
+      (ok?'':`<div class="pr-pick ok"><span class="pr-lbl">Correct answer</span><span>${prMark(true)} ${esc(L(t.answer))}</span></div>`)+`</div>`;
+  }
+  if (t.kind==='match'){
+    const map=(ua&&typeof ua==='object')?ua:{};
+    return `<div class="pr-legend"><span>${prMark(true)} correct pick</span><span>${prMark(false)} wrong pick</span></div><div class="pr-rows">`+t.items.map(it=>{
+      const pick=answered?map[it.id]:null; const ok=!!pick && pick===it.answer;
+      return `<div class="pr-row ${ok?'ok':'bad'}"><div class="pr-item">${prMark(ok)} <b>${esc(it.text)}</b></div>`+
+        (answersOnly?'':`<div class="pr-kv"><span class="pr-lbl">Your pick</span><span class="${ok?'':(pick?'pr-badtxt':'pr-muted')}">${pick?esc(pick):'No answer'}</span></div>`)+
+        ((ok&&!answersOnly)?'':`<div class="pr-kv"><span class="pr-lbl">Correct</span><span class="pr-oktxt">${esc(it.answer)}</span></div>`)+`</div>`;
+    }).join('')+`</div>`;
+  }
+  if (t.kind==='order'){
+    const correct=t.items.slice().sort((a,b)=>a.answer-b.answer);
+    const right=correct.map(it=>`<li><span>${esc(it.text)}</span></li>`).join('');
+    if (answersOnly) return `<div class="pr-order single"><div><div class="pr-lbl pr-head">Correct order</div><ol>${right}</ol></div></div>`;
+    const arr=answered?ua:[];
+    const yours=answered?arr.map((id,pos)=>{ const it=t.items.find(x=>x.id===id); const ok=!!it && it.answer===pos; return `<li class="${ok?'ok':'bad'}">${prMark(ok)} <span>${esc(it?it.text:id)}</span>${(ok||!it)?'':`<span class="pr-note">should be #${it.answer+1}</span>`}</li>`; }).join(''):'';
+    return `<div class="pr-order"><div><div class="pr-lbl pr-head">Your order</div>${answered?`<ol>${yours}</ol>`:none}</div><div><div class="pr-lbl pr-head">Correct order</div><ol>${right}</ol></div></div>`;
+  }
+  if (t.kind==='lines'){
+    const lines=String(t.content||'').split('\n'); const want=new Set(t.answer), got=new Set(answered&&Array.isArray(ua)?ua:[]);
+    const chip=(c,s)=>`<span class="pr-chip ${c}">${s}</span>`;
+    const rows=lines.map((l,i)=>{
+      const w=want.has(i), g=got.has(i);
+      let cls='', c='';
+      if (answersOnly){ cls=w?'hit':''; c=w?chip('hit','✓ Should be selected'):''; }
+      else { cls=w&&g?'hit':(w&&!g?'miss':(!w&&g?'extra':'')); c=w&&g?chip('hit','✓ Picked correctly'):(w&&!g?chip('miss','Missed'):(!w&&g?chip('extra','✗ Picked wrongly'):'')); }
+      return `<div class="pr-line ${cls}"><span class="n">${i+1}</span><span class="txt">${esc(l)}</span>${c}</div>`;
+    }).join('');
+    const legend=answersOnly?`<span class="pr-chip hit">✓ Should be selected</span>`:`<span class="pr-chip hit">✓ Picked correctly</span><span class="pr-chip miss">Missed</span><span class="pr-chip extra">✗ Picked wrongly</span>`;
+    return (answered?'':`<div class="pr-legend">${none}</div>`)+`<div class="pr-legend">${legend}</div><div class="pr-lines">${rows}</div>`;
+  }
+  return '';
+}
+function pbqCheckpointCard(q,i,ua,cps,answersOnly){
+  const t=q.tasks[i]; const p=t.points||1; const e=answersOnly?p:pbqTaskScore(t,ua);
+  const answered=answersOnly || pbqTaskAnswered(t,ua);
+  const st=answersOnly?'na':(!answered?'bad':(e>=p?'ok':(e>0?'mid':'bad')));
+  let expl='';
+  if (cps.kind==='per-task') expl=pbqRich(cps.cps[i+1]);
+  else if (i===0){ expl=pbqRich(cps.intro); if (cps.kind==='item-level') expl+='<ul class="pr-list">'+Object.keys(cps.cps).map(Number).sort((a,b)=>a-b).map(n=>'<li><b>Item '+n+':</b> '+esc(cps.cps[n])+'</li>').join('')+'</ul>'; }
+  else if (cps.kind==='item-level') expl='';
+  return `<section class="pr-cp ${st}" data-cp="${i+1}">
+    <header class="pr-cph"><span class="pr-cpn">Checkpoint ${i+1}</span><span class="pr-kind">${PBQ_KIND_LABEL[t.kind]||esc(t.kind)}</span>${answersOnly?'':`<span class="pr-pts ${st}">${e}/${p} pts</span>`}</header>
+    <p class="pr-prompt">${esc(t.prompt||'')}</p>
+    ${pbqAnswerView(t,ua,answersOnly)}
+    ${expl?`<div class="pr-cpexp"><h5>Explanation</h5>${expl}</div>`:''}
+  </section>`;
+}
+function formatPBQReviewHtml(q, user, result, opts){
+  opts=opts||{};
+  const answersOnly=!!opts.answersOnly;
+  const s=pbqSplitSections(q.explanation||''); const cps=pbqSplitCheckpoints(s.correct,q.tasks.length);
+  let banner='';
+  if (!answersOnly && result){
+    const ok=!!result.correct; const partial=!ok && result.earned>0;
+    banner=`<div class="banner ${ok?'ok':'bad'}"><span>${ok?'Correct':(partial?'Partial credit':'Incorrect')}</span><span style="font-weight:600">${esc(result.earned+'/'+result.possible+' pts')}</span></div>`;
+  }
+  const u=Array.isArray(user)?user:[];
+  const wrongBul=String(s.wrong||'').split('\n').map(l=>l.trim()).filter(l=>/^•/.test(l));
+  const body=`<div class="pr-body">
+      ${cps.intro && cps.kind==='per-task' ? `<div class="pr-sec"><h4>Why this is correct</h4>${pbqRich(cps.intro)}</div>`:''}
+      ${cps.kind==='fallback' ? `<div class="pr-sec"><h4>Why this is correct</h4>${pbqRich(cps.intro)}</div>`:''}
+      ${(q.tasks||[]).map((t,i)=>pbqCheckpointCard(q,i,u[i],cps.kind==='fallback'?{kind:'none',intro:'',cps:{}}:cps,answersOnly)).join('')}
+      ${s.wrong?`<div class="pr-sec"><h4>Why the others are wrong</h4>${wrongBul.length?'<ul class="pr-list">'+wrongBul.map(l=>'<li>'+esc(l.replace(/^•\s*/,''))+'</li>').join('')+'</ul>':pbqRich(s.wrong)}</div>`:''}
+      ${s.tip?`<div class="pr-sec tip"><h4>Exam tip / key takeaway</h4><p>${esc(s.tip)}</p></div>`:''}
+      <div class="pr-sec ref"><h4>Reference</h4><p>${esc(s.ref||q.reference||'')}</p></div>
+    </div>`;
+  return `${banner}
+    <div class="explainer pr-review">
+      <div class="hd">${answersOnly?'Correct answers &amp; teaching explainer':'Answer review &amp; teaching explainer'}</div>
+      ${body}
+    </div>`;
+}
 function formatExplainerHtml(q, user, result){
   const ok = !!(result && result.correct);
   const partial = result && !result.correct && result.earned>0;
   const bannerCls = ok ? 'ok' : 'bad';
   const bannerTxt = ok ? 'Correct' : (partial ? 'Partial credit' : 'Incorrect');
   const pts = result ? `${result.earned}/${result.possible} pts` : '';
+  if (q.type==='pbq' && Array.isArray(q.tasks)) return formatPBQReviewHtml(q, user, result);
   let body = formatExplanationBody(q.explanation||'');
   let optBlock = '';
   if ((q.type==='single' || q.type==='multi') && Array.isArray(q.options)) {
@@ -28763,7 +28956,7 @@ function renderNoteQuestionView(qid, back){
     view.appendChild(box);
   }
   const expl=el(`<div class="card"></div>`);
-  expl.innerHTML = `<p class="ansline"><b>Correct answer:</b> ${esc(formatAnswer(q))}</p>` + formatExplainerHtml(q, q.answer, {correct:true, earned:1, possible:1}).replace(/<div class="banner ok">[\s\S]*?<\/div>/,'');
+  expl.innerHTML = (q.type==='pbq' && Array.isArray(q.tasks)) ? formatPBQReviewHtml(q, null, null, {answersOnly:true}) : `<p class="ansline"><b>Correct answer:</b> ${esc(formatAnswer(q))}</p>` + formatExplainerHtml(q, q.answer, {correct:true, earned:1, possible:1}).replace(/<div class="banner ok">[\s\S]*?<\/div>/,'');
   view.appendChild(expl);
 }
 function filteredNotes(){
@@ -29085,8 +29278,8 @@ function renderHistoryDetail(idx){
           <span class="tag ${it.correct?'pass':'fail'}">${it.correct?'Correct':'Missed'}</span>
           <span class="tag">${it.earned}/${it.possible} pts</span></div>
         <div class="stem" style="font-size:15px;margin:8px 0">${esc(q.question||q.title||'')}</div>
-        <div class="ansline"><b>Your answer:</b> ${esc(formatUser({q,user:it.user}))}</div>
-        <div class="ansline"><b>Correct answer:</b> ${esc(formatAnswer(q))}</div>
+        ${q.type==='pbq'?'':`<div class="ansline"><b>Your answer:</b> ${esc(formatUser({q,user:it.user}))}</div>
+        <div class="ansline"><b>Correct answer:</b> ${esc(formatAnswer(q))}</div>`}
       </div>`);
       wrap.appendChild(reportButton(q, true));
       const tog=el(`<button type="button" class="btn explainer-toggle">Show explanation</button>`);
