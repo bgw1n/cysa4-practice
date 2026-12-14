@@ -560,6 +560,65 @@ ol.pr-list li::before{content:counter(prn) ".";position:absolute;left:0;color:va
 .pr-chip.hit{color:#3dd68c;border-color:rgba(61,214,140,.5)} .pr-chip.miss{color:#f0c040;border-color:rgba(240,192,64,.55)} .pr-chip.extra{color:#ff6b7a;border-color:rgba(255,107,122,.55)}
 .pr-cpexp{margin:10px 12px 12px;padding:9px 10px;border-radius:8px;background:var(--panel);border:1px dashed var(--line)}
 @media (max-width:600px){ .pr-order{grid-template-columns:1fr} }
+/* v2.0.3 weak areas + grouped review */
+.wk-legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 8px}
+.wk-legend .lg{white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.wk-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:9px 10px;margin:7px 0;background:var(--bg)}
+.wk-row.weak{border-left-color:var(--bad)} .wk-row.shaky{border-left-color:var(--accent)} .wk-row.solid{border-left-color:var(--ok)}
+.wk-main{flex:1 1 0;min-width:0}
+.wk-title{font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.wk-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:3px}
+.wk-score{font-weight:700;color:var(--ink)}
+.wk-lab{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;border:1px solid}
+.wk-lab.weak{color:var(--bad);border-color:var(--bad);background:rgba(176,0,32,.10)}
+.wk-lab.shaky{color:var(--flag);border-color:var(--accent);background:rgba(201,151,0,.14)}
+.wk-lab.solid{color:var(--ok);border-color:var(--ok);background:rgba(10,122,62,.10)}
+.wk-lab.low{color:var(--muted);border-color:var(--line);background:transparent}
+.wk-row.low{border-left-color:var(--line);opacity:.62}
+.wk-row.low .wk-score{color:var(--muted)}
+.wk-low{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:0 7px}
+.wk-sub{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.03em;margin:14px 2px 4px;text-transform:uppercase}
+.wk-bar{margin-top:6px;height:7px}
+.bar > i.weak{background:var(--bad)} .bar > i.shaky{background:var(--accent)} .bar > i.solid{background:var(--ok)} .bar > i.low{background:var(--muted)}
+.wk-drill{flex:0 0 auto;min-height:40px;font-size:13px;padding:6px 10px}
+.table tr.lowrow td{color:var(--muted);opacity:.75}
+.table tr.lowrow .trend{color:var(--muted)}
+.table tr.subrow td{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding-top:14px;border-bottom:0}
+.weak-home-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;gap:1px}
+.weak-home-btn .prev{font-size:11px;color:var(--bad);font-weight:700}
+details.det-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px}
+details.det-card > summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.det-card > summary::-webkit-details-marker{display:none}
+details.det-card > summary::after{content:"▸";color:var(--muted)} details.det-card[open] > summary::after{content:"▾"}
+details.det-card > .det-body{padding:0 12px 12px}
+.rv-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.rv-tools .btn{font-size:13px;min-height:38px}
+details.rv-dom,details.rv-mod{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--bg)}
+details.rv-dom > summary,details.rv-mod > summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:10px 12px;min-height:44px}
+details.rv-dom > summary::-webkit-details-marker,details.rv-mod > summary::-webkit-details-marker,details.rv-q > summary::-webkit-details-marker{display:none}
+details.rv-dom > summary::before,details.rv-mod > summary::before{content:"▸";color:var(--muted);flex:0 0 auto}
+details.rv-dom[open] > summary::before,details.rv-mod[open] > summary::before{content:"▾"}
+details.rv-mod{margin:6px 8px 8px}
+.rv-sum{font-weight:700;font-size:14px;flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rv-sum.dom{font-size:14.5px}
+.rv-sum .pc{white-space:nowrap}
+.pc.weak{color:var(--bad)} .pc.shaky{color:var(--flag)} .pc.solid{color:var(--ok)}
+.rv-count{font-size:11.5px;color:var(--muted);flex:0 0 auto}
+details.rv-q{border-top:1px solid var(--line);margin:0 6px}
+details.rv-q > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:9px 4px;min-height:44px;font-size:13px}
+.rv-n{font-weight:700;flex:0 0 auto;min-width:28px}
+.rv-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-weight:800;font-size:12px;flex:0 0 auto}
+.rv-mark.ok{color:var(--ok);background:rgba(10,122,62,.14)} .rv-mark.bad{color:var(--bad);background:rgba(176,0,32,.12)} .rv-mark.part{color:var(--flag);background:rgba(201,151,0,.16)}
+details.rv-q .tag{flex:0 0 auto;margin-right:0;font-size:11px}
+.rv-stem{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.rv-body{padding:4px 4px 12px}
+.top-n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--soft);align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-right:4px}
+.trend{font-weight:800} .trend.up{color:var(--ok)} .trend.down{color:var(--bad)} .trend.flat{color:var(--muted)}
+.all-name{color:var(--muted)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp .kpi .bar{margin-top:8px;height:7px}
+@media(max-width:420px){ .wk-drill{padding:6px 8px} details.det-card > summary{padding:12px 14px} }
+.weak-home-btn .prev.none{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -584,7 +643,7 @@ ol.pr-list li::before{content:counter(prn) ".";position:absolute;left:0;color:va
         <button type="button" class="btn" id="reportsBtnMobile">Reported issues</button>
         <button type="button" class="btn hidden" id="reviewBtnMobile">Review & Submit</button>
         <button type="button" class="btn hidden" id="endBtnMobile">End / Submit</button>
-        <div class="buildver">v2.0.2 · Dec 10, 2026 10:56 PM ET</div>
+        <div class="buildver">v2.0.3 · Dec 14, 2026 2:06 PM ET</div>
       </div>
     </div>
   </div>
@@ -27201,11 +27260,14 @@ function renderHome(){
     }).join('')}</tbody></table></div>
   </div>`));
 
+  let _wsN=0, _wsTxt='No data yet';
+  try { const D=weakSpotData(); _wsN=D.nWeak; if (D.sessions) _wsTxt=_wsN?`${_wsN} weak objective${_wsN===1?'':'s'}`:'No weak objectives'; } catch(e){}
   view.appendChild(el(`<div class="card"><h3 style="margin-top:0">History & data</h3>
     <div class="toolbar">
       <button class="btn" id="planBtn">Study Plan (${planStats().doneCount}/${planStats().total})</button>
       <button class="btn" id="notesBtn">My Notes${notes.length?` (${notes.length})`:''}</button>
       <button class="btn" id="reportsBtn">Reported issues${reports.length?` (${reports.length})`:''}</button>
+      <button class="btn weak-home-btn" id="weakSpotsBtn" type="button"><span>My weak spots</span><span class="prev ${_wsN?'':'none'}">${_wsTxt}</span></button>
       <button class="btn" id="allHistBtn">All sessions</button>
       <button class="btn" id="exportBtn">Export JSON</button>
       <button class="btn" id="importBtn">Import JSON</button>
@@ -27228,6 +27290,7 @@ function renderHome(){
   $('#planBtn').onclick = ()=> renderStudyPlan();
   $('#notesBtn').onclick = ()=> renderNotes();
   $('#reportsBtn').onclick = ()=> renderReports();
+  $('#weakSpotsBtn').onclick = ()=> renderWeakSpots();
   $('#allHistBtn').onclick = ()=> renderHistoryList();
   $('#exportBtn').onclick = ()=>{
     const payload=Object.assign({}, store, {plan, notes, tools:toolStore, scen:scenStore});
@@ -27249,7 +27312,7 @@ function renderHome(){
       renderHome();
     } catch { alert('Could not import that file. It should be a history JSON export from this app.'); }
   };
-  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.2 · Dec 10, 2026 10:56 PM ET</div>`));
+  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.3 · Dec 14, 2026 2:06 PM ET</div>`));
 }
 function histCard(h, idx){
   const b=el(`<button type="button" class="hist-item">
@@ -27410,6 +27473,8 @@ function startExam(cfg){
     picked = picked.slice(0, cfg.count);
     // ensure PBQs remain first
     picked = picked.filter(q=>q.type==='pbq').concat(picked.filter(q=>q.type!=='pbq'));
+  } else if (cfg.ordered){
+    picked = pool.slice(0, cfg.count);
   } else {
     picked = shuffle(pool).slice(0, cfg.count);
   }
@@ -27543,7 +27608,7 @@ function renderExam(){
   if (nr) nr.onclick = ()=>{ setNav(false); renderReview(); };
   if (state.navOpen) setNav(true);
 
-  const shortMode = ({proctored:'Exam',study:'Study',pbq:'PBQ',weak:'Weak',notes:'Notes'})[state.mode] || state.mode;
+  const shortMode = ({proctored:'Exam',study:'Study',pbq:'PBQ',weak:'Weak',drill:'Drill',notes:'Notes'})[state.mode] || state.mode;
   $('#modePill').textContent = `${shortMode} · Q${state.idx+1}/${state.items.length}`;
   document.body.classList.add('modePill-compact');
 }
@@ -27695,6 +27760,163 @@ function finishExam(auto){
   const bb=$('#bottombar'); if(bb) bb.remove();
 }
 
+/* ===== Weak areas, grouped review, My weak spots (v2.0.3) ===== */
+const WK_LABEL={weak:'Weak',shaky:'Shaky',solid:'Solid'};
+const wkLab=p=>{ p=Math.round(p); return p<60?'weak':(p<80?'shaky':'solid'); };
+const wkFmt=n=>Number.isInteger(n)?String(n):(+n).toFixed(1);
+const wkRank=(a,b)=>a.pct-b.pct || b.n-a.n || String(a.o).localeCompare(String(b.o),undefined,{numeric:true});
+const wkTrunc=(s,n)=>{ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length>n ? s.slice(0,n-1).replace(/\s+\S*$/,'')+'…' : s; };
+function wkObjTitle(o){ return ((BANK.meta.objectives||{})[o]||{}).title||''; }
+function wkShortTitle(o){ return wkObjTitle(o).replace(/^(Given a scenario, |Explain concepts related to |Explain the importance of |Summarize concepts related to )/i,''); }
+function wkAgg(list){
+  const m={};
+  list.forEach(x=>{ if(!x.o) return; const a=m[x.o]||(m[x.o]={e:0,p:0,n:0,miss:0}); a.e+=x.e; a.p+=x.p; a.n++; if(x.miss) a.miss++; });
+  return Object.keys(m).map(o=>Object.assign({o},m[o],{pct:m[o].p?m[o].e/m[o].p*100:0}));
+}
+function startObjectiveDrill(obj){
+  const missed=store.missed||{};
+  const pool=ALL.filter(q=>q.objective===obj);
+  if (!pool.length) return;
+  const ordered=shuffle(pool.filter(q=>missed[q.id])).concat(shuffle(pool.filter(q=>!missed[q.id])));
+  startExam({mode:'drill', count:Math.min(10,ordered.length), minutes:0, feedback:true, pbqFirst:false, ordered:true, pool:ordered});
+}
+function wkRowHtml(r,low){
+  const L=low?'low':wkLab(r.pct);
+  return `<div class="wk-row ${L}">
+    <div class="wk-main"><div class="wk-title"><b>${esc(r.o)}</b> ${esc(wkObjTitle(r.o))}</div>
+      <div class="wk-meta"><span class="wk-score">${wkFmt(r.e)}/${r.p}</span><span>${Math.round(r.pct)}%</span><span>${r.miss} missed</span><span class="wk-lab ${L}">${low?'Low sample':WK_LABEL[L]}</span>${low?`<span class="wk-low">${r.n} question${r.n===1?'':'s'}</span>`:''}</div>
+      <div class="bar wk-bar"><i class="${L}" style="width:${Math.min(100,r.pct)}%"></i></div></div>
+    ${(!low && L!=='solid')?`<button type="button" class="btn wk-drill" data-obj="${esc(r.o)}">Drill this</button>`:''}
+  </div>`;
+}
+function weakAreasCard(details){
+  const rows=wkAgg(details.map(d=>({o:d.objective,e:+d.earned||0,p:+d.possible||0,miss:!d.correct}))).filter(r=>r.p>0);
+  const ranked=rows.filter(r=>r.n>=3).sort(wkRank), low=rows.filter(r=>r.n<3).sort(wkRank);
+  const nW=ranked.filter(r=>wkLab(r.pct)==='weak').length, nS=ranked.filter(r=>wkLab(r.pct)==='shaky').length;
+  const card=el(`<div class="card" id="weakCard">
+    <h3 style="margin-top:0">Weak areas</h3>
+    <p class="muted" style="font-size:13px;margin:0 0 6px">This test's objectives, worst first. ${nW} weak · ${nS} shaky.${low.length?' Low-sample objectives are listed separately below.':''}</p>
+    <div class="wk-legend"><span class="lg"><span class="wk-lab weak">Weak</span> below 60%</span><span class="lg"><span class="wk-lab shaky">Shaky</span> 60–79%</span><span class="lg"><span class="wk-lab solid">Solid</span> 80%+</span><span class="lg"><span class="wk-lab low">Low sample</span> under 3 questions</span></div>
+    ${ranked.map(r=>wkRowHtml(r,false)).join('')}
+    ${low.length?`<div class="wk-sub">Low sample (fewer than 3 questions)</div>`+low.map(r=>wkRowHtml(r,true)).join(''):''}
+  </div>`);
+  card.querySelectorAll('.wk-drill').forEach(b=>{ b.onclick=()=>startObjectiveDrill(b.dataset.obj); });
+  return card;
+}
+/* rows: [{n,q,user,r,id,type,correct,earned,possible,domain,module,obj,flag}] */
+function buildGroupedReview(rows, filters, def, listId){
+  const wrap=el(`<div class="grp-review">
+    <div class="filterbar">${filters.map(f=>`<button type="button" class="btn${f.f===def?' active':''}" data-f="${f.f}">${f.label}</button>`).join('')}</div>
+    <div class="rv-tools"><button type="button" class="btn" data-act="expand">Expand all</button><button type="button" class="btn" data-act="collapse">Collapse all</button></div>
+    <div id="${listId}"></div>
+  </div>`);
+  const host=wrap.querySelector('#'+listId);
+  const pcHtml=(e,p)=>{ const pc=p?e/p*100:0; return `<span class="pc ${wkLab(pc)}">${wkFmt(e)}/${p} · ${pc.toFixed(0)}%</span>`; };
+  const sum=list=>list.reduce((s,x)=>({e:s.e+x.earned,p:s.p+x.possible}),{e:0,p:0});
+  function qRow(x){
+    const st=x.correct?'ok':(x.earned>0?'part':'bad');
+    const mark=st==='ok'?'<span class="rv-mark ok" aria-label="correct">✓</span>':(st==='part'?'<span class="rv-mark part" aria-label="partial credit">◐</span>':'<span class="rv-mark bad" aria-label="incorrect">✗</span>');
+    const q=x.q||{};
+    const stem=q.question||q.title||'(question text unavailable)';
+    const d=el(`<details class="rv-q" data-status="${st}" data-flag="${x.flag?1:0}"><summary><span class="rv-n">Q${x.n}</span>${mark}${x.obj?`<span class="tag">Obj ${esc(x.obj)}</span>`:''}${x.type==='pbq'?'<span class="tag">pbq</span>':''}${x.flag?'<span class="tag">FLAGGED</span>':''}<span class="rv-stem">${esc(wkTrunc(stem,70))}</span></summary><div class="rv-body"></div></details>`);
+    const body=d.querySelector('.rv-body');
+    body.appendChild(el(`<div><b>Q${x.n}.</b> <span class="tag">${esc(x.id||'')}</span> <span class="tag">${esc(x.type||'')}</span> <span class="tag ${x.correct?'pass':'fail'}">${x.correct?'Correct':(st==='part'?'Partial':'Missed')}</span> <span class="tag">${wkFmt(x.earned)}/${x.possible} pts</span></div>`));
+    body.appendChild(el(`<div class="stem" style="font-size:14px;margin:8px 0">${esc(stem)}</div>`));
+    if (q.question||q.title){
+      body.appendChild(reportButton(q, true));
+      body.insertAdjacentHTML('beforeend', formatExplainerHtml(q, x.user, x.r));
+    }
+    return d;
+  }
+  function paint(f){
+    const fd=filters.find(x=>x.f===f)||filters[0];
+    host.innerHTML='';
+    const doms={};
+    rows.forEach(r=>{ const d=r.domain||0, m=r.module||0; if(!doms[d]) doms[d]={}; if(!doms[d][m]) doms[d][m]=[]; doms[d][m].push(r); });
+    let shown=0;
+    Object.keys(doms).sort((a,b)=>a-b).forEach(d=>{
+      const dAll=[].concat(...Object.values(doms[d]));
+      const mods=Object.keys(doms[d]).sort((a,b)=>a-b).filter(m=>doms[d][m].some(fd.test));
+      if (!mods.length) return;
+      const ds=sum(dAll);
+      const openD = f!==filters[0].f || dAll.some(x=>!x.correct);
+      const dEl=el(`<details class="rv-dom"${openD?' open':''}><summary><span class="rv-sum dom">${d>0?`Domain ${d}: ${esc((DOMAINS[d]||{}).name||'')}`:'Other questions'} · ${pcHtml(ds.e,ds.p)}</span></summary></details>`);
+      mods.forEach(m=>{
+        const mAll=doms[d][m], mRows=mAll.filter(fd.test), ms=sum(mAll);
+        const openM = f!==filters[0].f || mAll.some(x=>!x.correct);
+        const mEl=el(`<details class="rv-mod"${openM?' open':''}><summary><span class="rv-sum">${m>0?`Module ${m}: ${esc(MODULES[m]||'')}`:'Module unknown'} · ${pcHtml(ms.e,ms.p)}</span><span class="rv-count">${mRows.length} q</span></summary></details>`);
+        mRows.forEach(x=>{ mEl.appendChild(qRow(x)); shown++; });
+        dEl.appendChild(mEl);
+      });
+      host.appendChild(dEl);
+    });
+    if (!shown) host.appendChild(el(`<p class="muted">${esc(fd.empty||'No questions match this filter.')}</p>`));
+  }
+  wrap.querySelectorAll('.filterbar .btn').forEach(b=>{
+    b.onclick=()=>{ wrap.querySelectorAll('.filterbar .btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); paint(b.dataset.f); };
+  });
+  wrap.querySelector('[data-act="expand"]').onclick=()=>host.querySelectorAll('details.rv-dom,details.rv-mod').forEach(d=>{ d.open=true; });
+  wrap.querySelector('[data-act="collapse"]').onclick=()=>host.querySelectorAll('details').forEach(d=>{ d.open=false; });
+  return {el:wrap, paint};
+}
+/* all-sessions aggregate used by Home preview and My weak spots */
+function weakSpotData(){
+  const sess=[]; const pbq={e:0,p:0,n:0}, mc={e:0,p:0,n:0}; let nQ=0;
+  (store.history||[]).forEach(h=>{
+    if (!h || !Array.isArray(h.items) || !h.items.length) return;
+    const m={};
+    h.items.forEach(it=>{
+      const q=(it.q && it.q.objective) ? it.q : (findQuestion(it.id)||{});
+      const p=+it.possible||0; if (!p || !q.objective) return;
+      const e=+it.earned||0;
+      const a=m[q.objective]||(m[q.objective]={e:0,p:0,n:0}); a.e+=e; a.p+=p; a.n++;
+      const t=q.type==='pbq'?pbq:mc; t.e+=e; t.p+=p; t.n++; nQ++;
+    });
+    if (Object.keys(m).length) sess.push(m);
+  });
+  const per={}; sess.forEach(m=>Object.keys(m).forEach(o=>{ (per[o]=per[o]||[]).push(m[o]); }));
+  const add=a=>a.reduce((s,x)=>({e:s.e+x.e,p:s.p+x.p,n:s.n+x.n}),{e:0,p:0,n:0});
+  const rows=Object.keys(per).map(o=>{
+    const t=add(per[o]), last=add(per[o].slice(-3)), prev=add(per[o].slice(-6,-3));
+    let tr='flat';
+    if (last.p && prev.p){ const d=last.e/last.p*100 - prev.e/prev.p*100; tr=d>=5?'up':(d<=-5?'down':'flat'); }
+    return {o,n:t.n,e:t.e,p:t.p,pct:t.p?t.e/t.p*100:0,tr};
+  });
+  const ranked=rows.filter(r=>r.n>=3).sort(wkRank), low=rows.filter(r=>r.n<3).sort(wkRank);
+  return {sessions:sess.length, questions:nQ, ranked, low, pbq, mc, nWeak:ranked.filter(r=>wkLab(r.pct)==='weak').length};
+}
+function renderWeakSpots(){
+  const view=beginAuxView('Weak spots');
+  const D=weakSpotData();
+  if (!D.sessions){
+    view.appendChild(el(`<div class="card"><h2 style="margin-top:0">My weak spots</h2>
+      <p class="muted">No history yet. Finish a practice session and your weakest objectives will show up here, ranked across all your sessions.</p>
+      <div class="toolbar"><button class="btn primary" id="wsHome">Back to Home</button></div></div>`));
+    $('#wsHome').onclick=goHome;
+    return;
+  }
+  const AR={up:'▲',down:'▼',flat:'▬'};
+  view.appendChild(el(`<div class="card"><h2 style="margin-top:0">My weak spots (all sessions)</h2>
+    <p class="muted" style="font-size:13px;margin:0">Based on ${D.sessions} session${D.sessions===1?'':'s'} · ${D.questions} question${D.questions===1?'':'s'} answered.</p></div>`));
+  const top=D.ranked.filter(r=>wkLab(r.pct)!=='solid').slice(0,3);
+  const topCard=el(`<div class="card" id="topStudy"><h3 style="margin-top:0">Top 3 to study now</h3>${top.length?top.map((r,i)=>{ const L=wkLab(r.pct); return `<div class="wk-row ${L}"><div class="wk-main"><div class="wk-title"><span class="top-n">${i+1}</span><b>${esc(r.o)}</b> ${esc(wkObjTitle(r.o))}</div><div class="wk-meta"><span>${Math.round(r.pct)}%</span><span>${r.n} attempts</span><span class="wk-lab ${L}">${WK_LABEL[L]}</span><span class="trend ${r.tr}">${AR[r.tr]}</span></div></div><button type="button" class="btn primary wk-drill" data-obj="${esc(r.o)}">Drill</button></div>`; }).join(''):`<p class="muted" style="margin:0">${D.ranked.length?'Nothing weak or shaky right now. Nice work.':'Not enough attempts yet. An objective needs 3 or more attempts to be ranked.'}</p>`}</div>`);
+  topCard.querySelectorAll('.wk-drill').forEach(b=>{ b.onclick=()=>startObjectiveDrill(b.dataset.obj); });
+  view.appendChild(topCard);
+  const allRow=(r,low)=>{ const L=low?'low':wkLab(r.pct); return `<tr class="${low?'lowrow':''}"><td><b>${esc(r.o)}</b> <span class="all-name">${esc(wkShortTitle(r.o))}</span></td><td>${Math.round(r.pct)}%</td><td>${r.n}</td><td class="trend ${low?'':r.tr}">${AR[r.tr]}</td><td><span class="wk-lab ${L}">${low?'Low sample':WK_LABEL[L]}</span></td></tr>`; };
+  view.appendChild(el(`<div class="card" id="allObj"><h3 style="margin-top:0">By objective, all sessions</h3>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Objective</th><th>Accuracy</th><th>Attempts</th><th>Trend</th><th></th></tr></thead><tbody>${D.ranked.map(r=>allRow(r,false)).join('')}${D.low.length?`<tr class="subrow"><td colspan="5">Low sample (fewer than 3 attempts)</td></tr>`+D.low.map(r=>allRow(r,true)).join(''):''}</tbody></table></div>
+    <p class="footerhint">Trend compares your last 3 sessions with the 3 before. ▲ up · ▼ down · ▬ flat.</p></div>`));
+  const pa=D.pbq.p?D.pbq.e/D.pbq.p*100:null, ma=D.mc.p?D.mc.e/D.mc.p*100:null;
+  const kpi=(a,label)=>`<div class="kpi"><b>${a==null?'n/a':Math.round(a)+'%'}</b><span class="muted">${label}</span><div class="bar"><i class="${a==null?'low':wkLab(a)}" style="width:${a==null?0:Math.min(100,a)}%"></i></div></div>`;
+  let hint='Take a PBQ session and a multiple-choice session to compare them.';
+  if (pa!=null && ma!=null){ const d=Math.round(ma-pa); hint = d>=5 ? `PBQ score is ${d} points behind multiple choice. Try the PBQ Practice Lab with a domain filter.` : (d<=-5 ? `PBQ score is ${-d} points ahead of multiple choice.` : 'PBQs and multiple choice are about level.'); }
+  view.appendChild(el(`<div class="card" id="pbqVsMc"><h3 style="margin-top:0">PBQ vs multiple choice</h3>
+    <div class="cmp">${kpi(pa,`PBQ points · ${D.pbq.n} PBQ${D.pbq.n===1?'':'s'}`)}${kpi(ma,`Multiple choice · ${D.mc.n} question${D.mc.n===1?'':'s'}`)}</div>
+    <p class="footerhint">${hint}</p></div>`));
+  view.appendChild(el(`<div class="toolbar"><button class="btn" id="wsHome">Back to Home</button></div>`));
+  $('#wsHome').onclick=goHome;
+}
+
 function renderResults(result, elapsed, auto){
   window.scrollTo(0,0);
   const view=$('#view'); view.innerHTML='';
@@ -27713,59 +27935,36 @@ function renderResults(result, elapsed, auto){
     <p class="footerhint">Scaling: score = round(100 + percent×8), plus up to +20 when PBQ accuracy exceeds overall accuracy. Single/multi = 1 point (multi all-or-nothing). PBQs = partial credit per checkpoint.</p>
   </div>`));
 
+  view.appendChild(weakAreasCard(result.details));
+
   const domRows = [1,2,3,4].map(d=>{
     const x=result.dom[d]||{e:0,p:0}; const pct=x.p?(x.e/x.p*100):0;
-    return `<tr><td>${d}.0 ${esc(DOMAINS[d].name)}</td><td>${x.e.toFixed(1)}/${x.p}</td><td>${pct.toFixed(0)}%</td>
-      <td><div class="bar"><i style="width:${pct}%"></i></div></td></tr>`;
+    return `<tr><td>${d}.0 ${esc(DOMAINS[d].name)}</td><td>${wkFmt(x.e)}/${x.p}</td><td>${pct.toFixed(0)}%</td>
+      <td><div class="bar"><i class="${wkLab(pct)}" style="width:${pct}%"></i></div></td></tr>`;
   }).join('');
-  view.appendChild(el(`<div class="card"><h3 style="margin-top:0">Per-domain breakdown</h3>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Domain</th><th>Points</th><th>%</th><th></th></tr></thead><tbody>${domRows}</tbody></table></div></div>`));
+  view.appendChild(el(`<details class="det-card" id="domDetail"><summary>Domain detail</summary><div class="det-body">
+    <div class="table-wrap"><table class="table"><thead><tr><th>Domain</th><th>Points</th><th>%</th><th></th></tr></thead><tbody>${domRows}</tbody></table></div></div></details>`));
 
   const modRows = Object.keys(result.mod).sort((a,b)=>a-b).map(m=>{
     const x=result.mod[m]; const pct=x.p?(x.e/x.p*100):0;
-    return `<tr><td>Module ${m}: ${esc(MODULES[m]||'')}</td><td>${x.e.toFixed(1)}/${x.p}</td><td>${pct.toFixed(0)}%</td></tr>`;
+    return `<tr><td>Module ${m}: ${esc(MODULES[m]||'')}</td><td>${wkFmt(x.e)}/${x.p}</td><td>${pct.toFixed(0)}%</td></tr>`;
   }).join('');
-  view.appendChild(el(`<div class="card"><h3 style="margin-top:0">Per-module breakdown</h3>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Module</th><th>Points</th><th>%</th></tr></thead><tbody>${modRows}</tbody></table></div></div>`));
+  view.appendChild(el(`<details class="det-card" id="modDetail"><summary>Module detail</summary><div class="det-body">
+    <div class="table-wrap"><table class="table"><thead><tr><th>Module</th><th>Points</th><th>%</th></tr></thead><tbody>${modRows}</tbody></table></div></div></details>`));
 
-  const list=el(`<div class="card"><h3 style="margin-top:0">Full question review</h3>
-    <div class="filterbar">
-      <button class="btn active" data-f="all">All</button>
-      <button class="btn" data-f="incorrect">Incorrect / partial</button>
-      <button class="btn" data-f="flagged">Flagged</button>
-    </div>
-    <div id="reviewList"></div>
-  </div>`);
   const flaggedSet = new Set((result._flaggedIndexes||[]));
-  function paintReview(filter){
-    const host = list.querySelector('#reviewList');
-    host.innerHTML='';
-    result.details.forEach((d,i)=>{
-      const isFlag = flaggedSet.has(i);
-      const isBad = !d.correct;
-      if (filter==='incorrect' && !isBad) return;
-      if (filter==='flagged' && !isFlag) return;
-      const wrap=el(`<div style="border-top:1px solid var(--line);padding:12px 0">
-        <div><b>Q${i+1}.</b> <span class="tag">${esc(d.id)}</span> <span class="tag">${esc(d.type)}</span>
-          <span class="tag">Obj ${esc(d.objective)}</span>
-          ${isFlag?'<span class="tag">FLAGGED</span>':''}</div>
-        <div class="stem" style="font-size:14px;margin:8px 0">${esc(d.q.question||d.q.title||'')}</div>
-      </div>`);
-      wrap.appendChild(reportButton(d.q, true));
-      wrap.insertAdjacentHTML('beforeend', formatExplainerHtml(d.q, d.user, d));
-      host.appendChild(wrap);
-    });
-  }
-  list.querySelectorAll('.filterbar .btn').forEach(b=>{
-    b.onclick=()=>{
-      list.querySelectorAll('.filterbar .btn').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active');
-      paintReview(b.getAttribute('data-f'));
-    };
-  });
+  const rows = result.details.map((d,i)=>({n:i+1,q:d.q,user:d.user,r:d,id:d.id,type:d.type,correct:d.correct,earned:+d.earned||0,possible:+d.possible||0,domain:d.domain,module:d.module,obj:d.objective,flag:flaggedSet.has(i)}));
+  const rev = buildGroupedReview(rows, [
+    {f:'all',label:'All',test:()=>true},
+    {f:'incorrect',label:'Incorrect / partial',test:r=>!r.correct,empty:'No incorrect or partial answers.'},
+    {f:'flagged',label:'Flagged',test:r=>r.flag,empty:'No flagged questions.'}
+  ], 'all', 'reviewList');
+  const list=el(`<div class="card"><h3 style="margin-top:0">Full question review</h3></div>`);
+  list.appendChild(rev.el);
   view.appendChild(list);
-  paintReview('all');
-  view.appendChild(el(`<div class="toolbar"><button class="btn primary" id="home">Back to home</button></div>`));
+  rev.paint('all');
+  view.appendChild(el(`<div class="toolbar"><button class="btn primary" id="practiceWeak">Practice weak areas</button><button class="btn" id="home">Back to home</button></div>`));
+  $('#practiceWeak').onclick=()=>setupMode('weak');
   $('#home').onclick=goHome;
 }
 
@@ -29254,54 +29453,18 @@ function renderHistoryDetail(idx){
     view.appendChild(el(`<div class="card"><p class="muted" style="margin:0">Question details weren't recorded for this session. New attempts will save each question, your answer, and whether it was correct.</p></div>`));
     return;
   }
-  const list=el(`<div class="card">
-    <h3 style="margin-top:0">Questions</h3>
-    <div class="filterbar">
-      <button type="button" class="btn active" data-f="missed">Missed</button>
-      <button type="button" class="btn" data-f="all">All</button>
-    </div>
-    <div id="sessionQs"></div>
-  </div>`);
-  function paint(filter){
-    const host=list.querySelector('#sessionQs');
-    host.innerHTML='';
-    const rows=h.items.map((it,i)=>({it,i})).filter(x=>filter==='all'||!x.it.correct);
-    if (!rows.length){
-      host.appendChild(el(`<p class="muted">${filter==='missed'?"You didn't miss any questions in this session.":'No questions in this session.'}</p>`));
-      return;
-    }
-    rows.forEach(({it,i})=>{
-      const q=it.q||{};
-      const r={correct:!!it.correct, earned:it.earned, possible:it.possible};
-      const wrap=el(`<div class="session-q">
-        <div><b>Q${i+1}.</b> <span class="tag">${esc(it.id||q.id||'')}</span> <span class="tag">${esc(q.type||'')}</span>
-          <span class="tag ${it.correct?'pass':'fail'}">${it.correct?'Correct':'Missed'}</span>
-          <span class="tag">${it.earned}/${it.possible} pts</span></div>
-        <div class="stem" style="font-size:15px;margin:8px 0">${esc(q.question||q.title||'')}</div>
-        ${q.type==='pbq'?'':`<div class="ansline"><b>Your answer:</b> ${esc(formatUser({q,user:it.user}))}</div>
-        <div class="ansline"><b>Correct answer:</b> ${esc(formatAnswer(q))}</div>`}
-      </div>`);
-      wrap.appendChild(reportButton(q, true));
-      const tog=el(`<button type="button" class="btn explainer-toggle">Show explanation</button>`);
-      const box=el(`<div class="hidden explainer-slot"></div>`);
-      box.innerHTML=formatExplainerHtml(q, it.user, r);
-      tog.onclick=()=>{
-        const on=box.classList.toggle('hidden');
-        tog.textContent = on ? 'Show explanation' : 'Hide explanation';
-      };
-      wrap.append(tog, box);
-      host.appendChild(wrap);
-    });
-  }
-  list.querySelectorAll('.filterbar .btn').forEach(b=>{
-    b.onclick=()=>{
-      list.querySelectorAll('.filterbar .btn').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active');
-      paint(b.getAttribute('data-f'));
-    };
+  const rows=h.items.map((it,i)=>{
+    const q=(it.q && (it.q.question||it.q.title)) ? it.q : (findQuestion(it.id)||it.q||{});
+    return {n:i+1,q,user:it.user,r:{correct:!!it.correct,earned:it.earned,possible:it.possible},id:it.id||q.id,type:q.type,correct:!!it.correct,earned:+it.earned||0,possible:+it.possible||0,domain:q.domain,module:q.module,obj:q.objective,flag:false};
   });
+  const rev=buildGroupedReview(rows, [
+    {f:'missed',label:'Missed',test:r=>!r.correct,empty:"You didn't miss any questions in this session."},
+    {f:'all',label:'All',test:()=>true}
+  ], 'missed', 'sessionQs');
+  const list=el(`<div class="card"><h3 style="margin-top:0">Questions</h3></div>`);
+  list.appendChild(rev.el);
   view.appendChild(list);
-  paint('missed');
+  rev.paint('missed');
 }
 
 document.addEventListener('keydown', (e)=>{
