@@ -1,80 +1,92 @@
-CySA+ CS0-004 Practice App
+# CySA+ CS0-004 Practice App
 
-A free, single-file practice app for the CompTIA CySA+ CS0-004 (V4) exam. Everything runs in your browser, works offline, and is built to be easy to use on an iPhone.
+A free, single-file practice app for the CompTIA CySA+ **CS0-004 (V4)** exam. Everything runs locally in your browser, works offline, and is designed for both desktop and iPhone.
 
-Live app: https://bgw1n.github.io/cysa4-practice/
+- **Live app:** https://bgw1n.github.io/cysa4-practice/
+- **Current version:** `v2.0.8` (version and build date appear at the bottom of the home screen)
 
-Current version: v2.0.7. The version and build date appear at the bottom of the home screen.
+---
 
-What's inside
+## What's Inside
 
-1,000 original questions covering all four exam domains, including 92 performance-based questions (PBQs), 106 multi-select questions, and 498 hard questions
+- **1,000 original questions** across all four CS0-004 domains, including **92 PBQs**, **106 multi-select**, and **498 hard** questions:
+  - Domain 1 — Security Operations: **391**
+  - Domain 2 — Vulnerability Management: **259**
+  - Domain 3 — Incident Response and Management: **223**
+  - Domain 4 — Reporting and Communication: **127**
+- **Six answer choices (A–F):** All 908 multiple-choice questions (802 single-answer, 106 multi-select) use six options to match current exam reports.
+- **Hard log interpretation:** 164 hard questions (`Q0837`–`Q1000`) focused on reading and correlating raw logs across web/WAF, Windows/Sysmon, Linux, firewall, proxy, DNS, cloud audit, identity, and email.
+- **Question families:** Variant questions test the same concept from different angles. Proctored exams never serve two questions from the same family.
+- **Full explanations:** Every question explains why the correct answer is right, why each wrong option is wrong, and includes an exam tip.
 
-Domain 1, Security Operations: 391
-Domain 2, Vulnerability Management: 259
-Domain 3, Incident Response and Management: 223
-Domain 4, Reporting and Communication: 127
+---
 
-Six answer choices (A–F): all 908 multiple-choice questions (802 single-answer and 106 multi-select) now offer six options, matching reports that the real exam often uses six choices.
+## Practice Modes
 
-Hard log interpretation: 164 hard questions (Q0837–Q1000) ask you to read and correlate raw logs, such as web and WAF, Windows and Sysmon, Linux, firewall, proxy, DNS, cloud audit, identity, and email records.
+| Mode | What It Does |
+|---|---|
+| **Study Dashboard** | Tracks rolling readiness vs. 750, study streak, score trend, 8-week activity heatmap, domain mastery, objective strengths/weaknesses with one-tap drills, and backup status |
+| **Full Proctored Simulation** | PBQs first, up to 85 questions, 165-minute timer, no feedback until submission |
+| **Domain / Module Study** | Choose domains, modules, and question count with an optional timer and immediate explanations |
+| **PBQ Practice Lab** | Performance-based questions only (filter by All or D1–D4): matching, ordering steps, suspicious log lines, CVSS, and firewall rules |
+| **Weak Areas** | Retests missed questions and their variants (variants can be toggled off) |
+| **Log Reading Lab** | 60 real-log drills (30 Triage + 30 Deep Analysis A–F) plus a shortcut to the 164 hard log exam questions |
+| **Tool Drill** | 59 security tools with study cards, output identification, tie-breakers, and a Tool Matrix view |
+| **Scenario Drill** | 30 multi-step scenarios (130 decision points) with an end-of-scenario debrief |
 
-Question families: many questions have variants that test the same idea from a different angle. A proctored exam never serves two questions from the same family.
+---
 
-Full explanations: every question says why the correct answer is right and why each wrong option is wrong, with an exam tip.
+## Study Dashboard (v2.0.8)
 
-Modes
+Open the **Study Dashboard** from the compact **Study readiness** strip at the top of the home screen, the **Study Dashboard** tile beside the practice labs, or **Dashboard** in the mobile menu.
 
-Mode What it does
+- **Readiness & Study Habits:** Rolling readiness (last 5 sessions vs. 750 pass target), study streak, active days in the last 30 days, bank coverage, total sessions, total study time, average pace (vs. ~116s exam budget), average session length, and peak study window.
+- **Score Trend:** Inline SVG chart of recent scaled scores against a dashed 750 pass line (appears after 2+ sessions).
+- **Activity Heatmap:** 8-week daily calendar showing question volume per day.
+- **Domain Mastery:** Accuracy, attempts, and official CS0-004 exam weights (34% / 26% / 24% / 16%) with your weakest domain highlighted.
+- **Strengths & Weaknesses:** Filter objectives by All or D1–D4, with a one-tap **Drill** button on each weak objective that launches missed questions first.
+- **Formats & Practice Labs:** Progress and accuracy across Single-Choice (A–F), Multi-Select, PBQs, Hard Log Bank (`Q0837`–`Q1000`), Log Reading Lab, Tool Drill, and Scenario Drill.
+- **Backup Reminder:** Displays time since your last JSON backup with a 1-click **Export JSON** button. **My weak spots** remains its own separate view on the home screen.
 
-Full Proctored Simulation	PBQs first, up to 85 questions, 165-minute timer, no feedback until you submit
+---
 
-Domain / Module Study	Pick the domains, modules, and question count; optional timer; explanations right after each answer
+## Log Reading Lab (v2.0.7)
 
-PBQ Practice Lab	Performance-based questions only, with a filter for All, D1, D2, D3, or D4. Tasks include matching, ordering steps, picking suspicious log lines, CVSS, and firewall rules
+Built into the same offline HTML file with **60 drills** adapted from [LogTriage](https://logtriage.app) ([LogTriage Security Log Samples](https://github.com/logtriage-cyber/security-log-samples), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Excerpts were selected, trimmed, and given parsed views; all questions and explanations are original. Filter by **Endpoint**, **Web/WAF**, **Network**, **Cloud/K8s**, or **Identity/EDR**.
 
-Weak Areas	Retests questions you missed, plus their variants (you can turn the variants off)
+- **Benign vs. Malicious Triage (30):** Classify the activity and pick the right reasoning from four options.
+- **Deep Analysis A–F (30):** Analyze noisy log excerpts and pick the best analyst conclusion or response from six options.
+- **Hard Log Exam Bank (164):** One-click launcher for `Q0837`–`Q1000` in the main bank.
+- **Raw / Parsed Toggle & Line Highlights:** Switch between raw logs and parsed fields, then review highlighted telltale lines and full right/wrong explanations after answering.
+- **Table & Monospace Formatting:** Pipe/aligned tables render in horizontally scrollable HTML tables; CLI output and logs render in monospace blocks.
 
-Tool Drill	59 security tools, each with a card covering what it's for, what it reads, how it works, its IR phase, its output, clue words, and look-alikes. Includes "which tool made this output," tie-breakers, and a Tool Matrix view
+Log Reading Lab drills are tracked separately from the 1,000-question main bank, and missed drills can be retried anytime.
 
-Log Reading Lab	60 drills using LogTriage security log samples: 30 Benign vs. Malicious Triage and 30 Deep Analysis A–F, plus a shortcut to the 164 hard log questions
+---
 
-Scenario Drill	30 multi-step scenarios (130 decision points) that walk through how you'd actually handle a problem, with a debrief at the end
-Log Reading Lab
+## Scoring
 
-Version v2.0.7 adds the Log Reading Lab inside the same offline HTML file, accessible from the home screen and the mobile menu. It contains 60 drills built from security log samples by LogTriage, from LogTriage Security Log Samples, licensed under CC BY 4.0. The excerpts were selected, trimmed, and in some cases condensed, and parsed views were added. All drill questions and explanations are original. Drills can be filtered by Endpoint, Web/WAF, Network, Cloud/K8s, and Identity/EDR.
+- Single-answer questions are worth 1 point; multi-select questions are worth 1 point (all-or-nothing).
+- PBQs award partial credit per task.
+- Scores scale from **100–900**, with **750** as the passing target (an estimate, not CompTIA's proprietary scoring).
 
-Benign vs. Malicious Triage (30) — classify the activity, then choose the reason from four options.
-Deep Analysis A–F (30) — analyze noisy excerpts and choose the best analyst conclusion or response from six options.
-Hard Log Exam Bank (164) — opens a Study session with Q0837–Q1000 from the main question bank.
-Raw / Parsed toggle — switch between the raw log and parsed fields for supported drills. The numbered log viewer scrolls within its own box on small screens.
+---
 
-Line highlights and explanations — after answering, the app highlights the telltale lines and explains why the correct answer is right and why each wrong option is wrong.
+## Your Data & Backups
 
-Progress and missed drills are saved in browser local storage, and missed drills can be retried.
+- All progress (exam history, missed questions, reports, study plan, notes, Tool Drill, Scenario Drill, and Log Reading Lab) is stored locally in your browser's `localStorage`. Nothing is sent to any server.
+- Updating `index.html` preserves your progress as long as you use the same URL and browser (Safari and Chrome store data separately).
+- Use **Export JSON** to back up or transfer your progress (now includes Log Reading Lab) and **Import JSON** to restore it. Older backups without Log Reading Lab still import cleanly.
+- **Reset history** clears exam history only; your study plan, notes, and lab progress stay intact.
 
-The Log Reading Lab drills are separate from the 1,000-question main exam bank.
+---
 
-Table and monospace formatting: questions containing tables now render aligned HTML tables inside horizontally scrollable containers. Command-line output, such as Nmap scans, and log excerpts render in monospace blocks.
+## Updating the Site
 
-Scoring
-Single-answer questions are worth 1 point. Multi-select questions are worth 1 point and are all-or-nothing.
-PBQs give partial credit for each task.
+The entire app lives in `index.html`. Upload the new `index.html` to this repository to replace the old one — GitHub Pages redeploys automatically, and the updated version number appears on the home screen.
 
-Scores are scaled to 100–900, and 750 is passing. This is an estimate, not CompTIA's actual scoring.
+---
 
-Your data
+## Disclaimer
 
-Exam history, missed questions, reports, your study plan, notes, and tool, scenario, and Log Reading Lab progress are saved in your browser's local storage on your device. Nothing is sent anywhere.
-
-Updating the app keeps your data, as long as you open it at the same web address in the same browser. Safari and Chrome keep separate copies.
-
-Use Export JSON to back up your data or move it to another device, and Import JSON to restore it.
-
-Reset history clears your exam history only. Your plan, notes, and tool and scenario data are kept.
-Updating the site
-
-The whole app is the single file index.html. To publish a new build, upload the new index.html to this repo, replacing the old one. GitHub Pages redeploys it, and the new version number appears on the home screen.
-
-Disclaimer
-This is an independent study tool. It is not affiliated with or endorsed by CompTIA. All questions are original and were written for this project. No questions were copied from CompTIA or any commercial practice exam. Log excerpts used in the Log Reading Lab are adapted from LogTriage as credited above. CompTIA and CySA+ are trademarks of CompTIA, Inc.
+This is an independent study tool and is not affiliated with or endorsed by CompTIA. All questions are original and written for this project; none are copied from CompTIA or commercial exams. Log excerpts in the Log Reading Lab are adapted from LogTriage under CC BY 4.0. CompTIA and CySA+ are trademarks of CompTIA, Inc.
