@@ -664,6 +664,110 @@ details.rv-q .tag{flex:0 0 auto;margin-right:0;font-size:11px}
 #logLabQ .explainer .bd{white-space:normal}
 #logLabQ ul.why-wrong{margin:6px 0 0;padding-left:18px}
 #logLabQ ul.why-wrong li{margin:0 0 8px}
+
+/* ===== Study Dashboard (v2.0.8) ===== */
+.dash-strip{padding:14px 16px}
+.dash-strip-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dash-strip-hd h3{margin:0;font-size:16px}
+.dash-strip-hd .btn{min-height:40px}
+.dash-strip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dash-metric{background:var(--soft);border-radius:10px;padding:10px 12px;min-width:0;border:1px solid transparent}
+.dash-metric .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.dash-metric b{display:block;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.dash-metric .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.dash-metric.pass b{color:var(--ok)} .dash-metric.fail b{color:var(--bad)}
+.dash-metric.focus{border-color:var(--accent)}
+.dash-tile-prev{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dash-tile-prev span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dash-head h2{margin:0 0 4px}
+.dash-backup{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:12px;background:var(--bg)}
+.dash-backup.warn{border-left-color:var(--accent)}
+.dash-backup.none{border-left-color:var(--bad)}
+.dash-backup .txt{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.dash-backup .btn{min-height:40px}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.dash-kpis .kpi{min-width:0}
+.dash-kpis .kpi b{overflow-wrap:anywhere}
+.dash-kpis .kpi span{font-size:12.5px}
+.dash-kpis .kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.dash-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dash-two>.card{margin-bottom:14px;min-width:0}
+.dash-chart{width:100%;height:auto;display:block;margin-top:6px}
+.dash-chart text{font-family:var(--sans);fill:var(--muted);font-size:11px}
+.dash-chart .gridline{stroke:var(--line);stroke-width:1}
+.dash-chart .passline{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:6 4}
+.dash-chart .passlbl{fill:var(--accent);font-weight:700}
+.dash-chart .trend{fill:none;stroke:var(--brand2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.dash-chart .dot{fill:var(--panel);stroke:var(--brand2);stroke-width:2}
+.dash-chart .dot.pass{stroke:var(--ok)} .dash-chart .dot.fail{stroke:var(--bad)}
+.dash-empty{border:1px dashed var(--line);border-radius:10px;padding:18px 14px;text-align:center;color:var(--muted);font-size:13.5px;margin-top:8px}
+.dash-heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px;max-width:100%}
+.dash-heat i{display:block;aspect-ratio:1/1;border-radius:3px;background:var(--line);min-width:0}
+.dash-heat i.l1{background:color-mix(in srgb,var(--brand2) 30%,var(--panel))}
+.dash-heat i.l2{background:color-mix(in srgb,var(--brand2) 52%,var(--panel))}
+.dash-heat i.l3{background:color-mix(in srgb,var(--brand2) 76%,var(--panel))}
+.dash-heat i.l4{background:var(--brand2)}
+.dash-heat i.future{background:transparent;border:1px dashed var(--line);opacity:.5}
+.dash-heat i.today{outline:2px solid var(--accent);outline-offset:1px}
+.dash-heat-legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:11.5px;color:var(--muted);margin-top:8px}
+.dash-heat-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--line)}
+.dash-heat-legend i.l1{background:color-mix(in srgb,var(--brand2) 30%,var(--panel))}
+.dash-heat-legend i.l2{background:color-mix(in srgb,var(--brand2) 52%,var(--panel))}
+.dash-heat-legend i.l3{background:color-mix(in srgb,var(--brand2) 76%,var(--panel))}
+.dash-heat-legend i.l4{background:var(--brand2)}
+.dash-dom{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.dash-dom.weakest{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.dash-dom-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.dash-dom-top b{font-size:14px}
+.dash-dom-top .pct{font-weight:800;font-size:16px;margin-left:auto;white-space:nowrap}
+.dash-dom-meta{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.dash-dom .bar{height:9px}
+.dash-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:#1a2332;margin-left:6px;white-space:nowrap}
+.dash-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.dash-tabs .btn{min-height:40px;min-width:52px;padding:6px 12px}
+.dash-tabs .btn.active{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+.dash-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dash-sw h4{margin:10px 0 4px;font-size:14px}
+.dash-obj{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;min-width:0}
+.dash-obj.weak{border-left:4px solid var(--bad)} .dash-obj.shaky{border-left:4px solid var(--accent)} .dash-obj.solid{border-left:4px solid var(--ok)}
+.dash-obj .code{flex:0 0 auto;font-weight:800;color:var(--brand2);min-width:30px}
+.dash-obj .body{flex:1;min-width:0}
+.dash-obj .t{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.dash-obj .m{font-size:12px;color:var(--muted)}
+.dash-obj .p{flex:0 0 auto;font-weight:800}
+.dash-obj .btn{flex:0 0 auto;min-height:40px;padding:6px 12px}
+.dash-fmt{display:grid;gap:8px;margin-top:8px}
+.dash-fmt-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.dash-fmt-row .nm{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.dash-fmt-row .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.dash-fmt-row .pg,.dash-fmt-row .ac{font-size:13px;min-width:0}
+.dash-fmt-row .ac .bar{height:7px;margin-top:4px}
+.dash-fmt-row .pg .k,.dash-fmt-row .ac .k{display:none;color:var(--muted);font-size:11.5px}
+.dash-status{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;justify-self:end}
+.dash-status.solid{background:rgba(10,122,62,.14);color:var(--ok)}
+.dash-status.shaky{background:rgba(201,151,0,.16);color:var(--flag)}
+.dash-status.weak{background:rgba(176,0,32,.12);color:var(--bad)}
+.dash-status.none{background:var(--soft);color:var(--muted)}
+[data-theme=dark] .dash-status.solid{background:rgba(61,214,140,.16)}
+[data-theme=dark] .dash-status.weak{background:rgba(255,107,122,.16)}
+@media(max-width:800px){
+  .dash-two,.dash-sw{grid-template-columns:1fr}
+  .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .dash-strip{padding:12px}
+  .dash-strip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-metric b{font-size:19px}
+  .dash-strip-hd .btn{flex:1 1 auto}
+  .dash-fmt-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .dash-fmt-row .nm{grid-column:1}
+  .dash-fmt-row .st{grid-column:2;grid-row:1}
+  .dash-fmt-row .pg,.dash-fmt-row .ac{grid-column:1 / -1}
+  .dash-fmt-row .pg .k,.dash-fmt-row .ac .k{display:inline}
+  .dash-heat{gap:3px}
+  .dash-obj .btn{padding:6px 10px}
+}
 </style>
 </head>
 <body>
@@ -685,11 +789,12 @@ details.rv-q .tag{flex:0 0 auto;margin-right:0;font-size:11px}
         <button type="button" class="btn" id="toolDrillBtnMobile">Tool Drill</button>
         <button type="button" class="btn" id="scenBtnMobile">Scenario Drill</button>
         <button type="button" class="btn" id="logLabBtnMobile">Log Lab</button>
+        <button type="button" class="btn" id="dashBtnMobile">Dashboard</button>
         <button type="button" class="btn" id="histBtnMobile">History</button>
         <button type="button" class="btn" id="reportsBtnMobile">Reported issues</button>
         <button type="button" class="btn hidden" id="reviewBtnMobile">Review & Submit</button>
         <button type="button" class="btn hidden" id="endBtnMobile">End / Submit</button>
-        <div class="buildver">v2.0.7 · Dec 29, 2026 2:30 PM ET</div>
+        <div class="buildver">v2.0.8 · Dec 30, 2026 10:01 PM ET</div>
       </div>
     </div>
   </div>
@@ -45048,6 +45153,7 @@ $('#notesBtnMobile').onclick = ()=>{ $('#topMenu').classList.remove('open'); ren
 $('#toolDrillBtnMobile').onclick = ()=>{ $('#topMenu').classList.remove('open'); renderToolHub(); };
 $('#scenBtnMobile').onclick = ()=>{ $('#topMenu').classList.remove('open'); renderScenHub(); };
 $('#logLabBtnMobile').onclick = ()=>{ $('#topMenu').classList.remove('open'); openLogLabHub(); };
+$('#dashBtnMobile').onclick = ()=>{ $('#topMenu').classList.remove('open'); renderStudyDashboard(); };
 $('#histBtnMobile').onclick = ()=>{ $('#topMenu').classList.remove('open'); renderHistoryList(); };
 $('#menuBtn').onclick = (e)=>{ e.stopPropagation(); $('#topMenu').classList.toggle('open'); };
 document.addEventListener('click', (e)=>{
@@ -45107,6 +45213,8 @@ function renderHome(){
     </div>
   </div>`));
 
+  try { const DS=dashData(); const strip=el(dashStripHtml(DS)); strip.querySelector('#dashStripOpen').onclick=()=> renderStudyDashboard(); view.appendChild(strip); window.__dashStripData=DS; } catch(e){ console.error('dashboard strip', e); }
+
   const modes = el(`<div class="grid grid-2"></div>`);
   modes.appendChild(modeCard('Full Proctored Simulation','PBQs first, up to 85 questions, 165-minute timer, no feedback until submit. Mimics Pearson VUE feel.','proctored'));
   modes.appendChild(modeCard('Domain / Module Study','Pick domains & modules, question count, optional timer, immediate feedback with explanations.','study'));
@@ -45123,7 +45231,11 @@ function renderHome(){
   const llCard=el(`<div class="card"><h3 style="margin-top:0">Log Reading Lab</h3><p class="muted">${llDrillsN} real open-source log drills (Benign vs. Malicious Triage &amp; Deep A–F Analysis) with line highlights and explainers, plus ${llBankN} hard log exam questions.</p><button class="btn primary" id="logLabHomeBtn">Open</button></div>`);
   llCard.querySelector('button').onclick=()=> openLogLabHub();
   modes.appendChild(llCard);
+  const dashCard=el('<div class="card" id="dashTile"><h3 style="margin-top:0">Study Dashboard</h3><p class="muted">See your readiness, study streak, score trend, activity calendar, domain mastery, and strengths and weaknesses, with one-tap drills.</p><div class="dash-tile-prev" id="dashTilePrev"></div><button class="btn primary" id="dashTileOpen">Open</button></div>');
+  dashCard.querySelector('button').onclick=()=> renderStudyDashboard();
+  modes.appendChild(dashCard);
   view.appendChild(modes);
+  try { const DS=window.__dashStripData||dashData(); dashCard.querySelector('#dashTilePrev').innerHTML='<span>Readiness '+(DS.readiness==null?'\u2014':DS.readiness)+'</span><span>Streak '+DS.streak+' day'+(DS.streak===1?'':'s')+'</span><span>Coverage '+(DS.seen/DS.bank*100).toFixed(1)+'%</span>'; } catch(e){}
 
   view.appendChild(el(`<div class="card"><h3 style="margin-top:0">Question bank</h3>
     <div class="kpis">
@@ -45171,11 +45283,7 @@ function renderHome(){
   $('#reportsBtn').onclick = ()=> renderReports();
   $('#weakSpotsBtn').onclick = ()=> renderWeakSpots();
   $('#allHistBtn').onclick = ()=> renderHistoryList();
-  $('#exportBtn').onclick = ()=>{
-    const payload=Object.assign({}, store, {plan, notes, tools:toolStore, scen:scenStore});
-    const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cysa_practice_history.json'; a.click();
-  };
+  $('#exportBtn').onclick = ()=> exportProgressJson();
   $('#resetBtn').onclick = ()=>{ if(confirm('Reset all history and missed-question stats? Reported issues, study-plan progress, notes, tool-drill stats, and scenario results are kept.')){ store=emptyStore(); saveStore(store); renderHome(); } };
   $('#importBtn').onclick = ()=> $('#importFile').click();
   $('#importFile').onchange = async (e)=>{
@@ -45188,10 +45296,11 @@ function renderHome(){
       if (data.notes){ notes=normalizeNotes(data.notes); saveNotes(notes); }
       if (data.tools){ toolStore=normalizeToolStore(data.tools); saveToolStore(toolStore); }
       if (data.scen){ scenStore=normalizeScenStore(data.scen); saveScenStore(scenStore); }
+      if (data.logLab && typeof data.logLab==='object' && !Array.isArray(data.logLab)){ logLabStore=normalizeLogLabStore(data.logLab); saveLogLabStore(logLabStore); }
       renderHome();
     } catch { alert('Could not import that file. It should be a history JSON export from this app.'); }
   };
-  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.7 · Dec 29, 2026 2:30 PM ET</div>`));
+  view.appendChild(el(`<div class="buildver" id="buildVer">v2.0.8 · Dec 30, 2026 10:01 PM ET</div>`));
 }
 function histCard(h, idx){
   const b=el(`<button type="button" class="hist-item">
@@ -47708,6 +47817,345 @@ $('#homeTopBtn').onclick = ()=>{
 };
 new MutationObserver(syncHomeTopBtn).observe($('#modePill'), {childList:true, characterData:true, subtree:true});
 syncHomeTopBtn();
+
+
+/* ===== Study Dashboard (v2.0.8) ===== */
+const BACKUP_KEY = 'cysa004_last_backup_v1';
+const dashUi = {filter:'all'};
+const DASH_DOM_SHORT = {1:'Security Ops', 2:'Vuln Mgmt', 3:'Incident Response', 4:'Reporting & Comm.'};
+function dashDayKey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dashMidnight(d){ const x=new Date(d); x.setHours(0,0,0,0); return x; }
+function dashAddDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function dashWhen(h){
+  if (!h) return null;
+  let d = h.when ? new Date(h.when) : null;
+  if ((!d || isNaN(d)) && h.whenLocal) d = new Date(String(h.whenLocal).replace(/\s+[A-Z]{2,4}$/,''));
+  return (d && !isNaN(d)) ? d : null;
+}
+function dashHourLabel(h){ const ap=h<12?'AM':'PM'; const hh=h%12===0?12:h%12; return hh+':00 '+ap; }
+function dashWindowLabel(start){ const a=start%12===0?12:start%12, b=(start+2)%12===0?12:(start+2)%12; const apa=start<12?'AM':'PM', apb=((start+2)%24)<12?'AM':'PM'; return apa===apb ? a+'\u2013'+b+' '+apa : a+' '+apa+'\u2013'+b+' '+apb; }
+function dashObjLabel(o){ const t=wkShortTitle(o)||wkObjTitle(o)||''; return t.charAt(0).toUpperCase()+t.slice(1); }
+function dashDur(sec){
+  sec=Math.max(0, Math.round(sec||0));
+  if (sec < 60) return sec+' sec';
+  const m=Math.round(sec/60);
+  if (m < 60) return m+' min';
+  const hh=Math.floor(m/60), mm=m%60;
+  return hh+' hr'+(hh===1?'':'s')+(mm?' '+mm+' min':'');
+}
+function dashShortDate(d){ return d.toLocaleDateString('en-US',{month:'short', day:'numeric'}); }
+function dashItemQ(it){ return (it && it.q && it.q.objective) ? it.q : (findQuestion(it && it.id) || {}); }
+function dashPct(e,p){ return p ? e/p*100 : null; }
+function dashStatus(pct){
+  if (pct==null) return {cls:'none', label:'Not started'};
+  if (pct>=80) return {cls:'solid', label:'Solid'};
+  if (pct>=70) return {cls:'shaky', label:'On track'};
+  if (pct>=60) return {cls:'shaky', label:'Watch'};
+  return {cls:'weak', label:'Drill next'};
+}
+function dashLastBackup(){
+  if (!HAS_STORE) return null;
+  try { const v=localStorage.getItem(BACKUP_KEY); if (!v) return null; const d=new Date(v); return isNaN(d)?null:d; } catch { return null; }
+}
+function dashBackupStatus(){
+  const d=dashLastBackup();
+  if (!d) return {cls:'none', text:'No backup saved yet — export recommended', days:null};
+  const days=Math.round((dashMidnight(new Date()) - dashMidnight(d)) / 86400000);
+  if (days<=0) return {cls:'ok', text:'Backed up today ('+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+')', days:0};
+  return {cls: days>=7 ? 'warn' : 'ok', text:'Last JSON backup: '+days+' day'+(days===1?'':'s')+' ago ('+dashShortDate(d)+', '+d.getFullYear()+')', days};
+}
+function exportProgressJson(){
+  const payload=Object.assign({}, store, {plan, notes, tools:toolStore, scen:scenStore, logLab:logLabStore});
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cysa_practice_history.json'; a.click();
+  if (HAS_STORE) try { localStorage.setItem(BACKUP_KEY, new Date().toISOString()); } catch {}
+}
+function dashData(){
+  const hist=(store.history||[]).filter(h=>h && typeof h==='object');
+  const scored=hist.filter(h=>Number.isFinite(+h.scaled));
+  const last5=scored.slice(-5);
+  const readiness=last5.length ? Math.round(last5.reduce((s,h)=>s+ +h.scaled,0)/last5.length) : null;
+
+  // activity by local calendar day
+  const byDay={};
+  hist.forEach(h=>{
+    const d=dashWhen(h); if (!d) return;
+    const k=dashDayKey(d);
+    const n=(Array.isArray(h.items)&&h.items.length) ? h.items.length : (+h.count||0);
+    byDay[k]=(byDay[k]||0)+n;
+  });
+  const today=dashMidnight(new Date());
+  let streak=0;
+  let cur = byDay[dashDayKey(today)] ? today : dashAddDays(today,-1);
+  while (byDay[dashDayKey(cur)]) { streak++; cur=dashAddDays(cur,-1); }
+  let active30=0;
+  for (let i=0;i<30;i++) if (byDay[dashDayKey(dashAddDays(today,-i))]) active30++;
+
+  // bank coverage: unique main-bank questions seen
+  const ids=new Set(ALL.map(q=>q.id));
+  const seen=new Set();
+  Object.keys(store.stats||{}).forEach(id=>{ if (ids.has(id) && store.stats[id] && (+store.stats[id].seen||0)>0) seen.add(id); });
+  hist.forEach(h=>{ if (Array.isArray(h.items)) h.items.forEach(it=>{ if (it && ids.has(it.id)) seen.add(it.id); }); });
+
+  // totals, pace, session length
+  let totalSec=0, timedSessions=0, totalQ=0;
+  hist.forEach(h=>{
+    const n=(Array.isArray(h.items)&&h.items.length) ? h.items.length : (+h.count||0);
+    totalQ+=n;
+    if (Number.isFinite(+h.elapsed) && +h.elapsed>0){ totalSec+=+h.elapsed; timedSessions++; }
+  });
+  const timedQ=hist.filter(h=>Number.isFinite(+h.elapsed)&&+h.elapsed>0).reduce((s,h)=>s+((Array.isArray(h.items)&&h.items.length)?h.items.length:(+h.count||0)),0);
+  const pace = timedQ ? totalSec/timedQ : null;
+  const avgSession = timedSessions ? totalSec/timedSessions : null;
+
+  // peak 2-hour window (local time)
+  const buckets=new Array(12).fill(0); let stamped=0;
+  hist.forEach(h=>{ const d=dashWhen(h); if (!d) return; buckets[Math.floor(d.getHours()/2)]++; stamped++; });
+  let peak=null;
+  if (stamped){ let bi=0; buckets.forEach((v,i)=>{ if (v>buckets[bi]) bi=i; }); peak={start:bi*2, n:buckets[bi]}; }
+
+  // per-question aggregates across all sessions
+  const dom={}, fmt={single:{e:0,p:0,ids:new Set()}, multi:{e:0,p:0,ids:new Set()}, pbq:{e:0,p:0,ids:new Set()}, hard:{e:0,p:0,ids:new Set()}};
+  const hardIds=new Set(ALL.filter(q=>q.batch==='log164-2026-12').map(q=>q.id));
+  [1,2,3,4].forEach(d=> dom[d]={e:0,p:0,ids:new Set()});
+  hist.forEach(h=>{
+    if (!Array.isArray(h.items)) return;
+    h.items.forEach(it=>{
+      if (!it) return;
+      const q=dashItemQ(it);
+      const p=+it.possible||0; if (!p) return;
+      const e=+it.earned||0;
+      const d=+q.domain;
+      if (dom[d]){ dom[d].e+=e; dom[d].p+=p; dom[d].ids.add(it.id); }
+      const t=q.type==='pbq'?'pbq':(q.type==='multi'?'multi':'single');
+      fmt[t].e+=e; fmt[t].p+=p; fmt[t].ids.add(it.id);
+      if (hardIds.has(it.id)){ fmt.hard.e+=e; fmt.hard.p+=p; fmt.hard.ids.add(it.id); }
+    });
+  });
+  // include stats for questions seen before per-question history existed
+  Object.keys(store.stats||{}).forEach(id=>{
+    const st=store.stats[id]; if (!st || !(+st.seen>0)) return;
+    const q=findQuestion(id); if (!q) return;
+    const add=(a)=>{ if (!a.ids.has(id)){ a.ids.add(id); a.e+=(+st.correct||0); a.p+=(+st.seen||0); } };
+    if (dom[+q.domain]) add(dom[+q.domain]);
+    add(fmt[q.type==='pbq'?'pbq':(q.type==='multi'?'multi':'single')]);
+    if (hardIds.has(id)) add(fmt.hard);
+  });
+  const domains=[1,2,3,4].map(d=>{
+    const a=dom[d];
+    return {d, name:(DOMAINS[d]||{}).name||('Domain '+d), weight:+(DOMAINS[d]||{}).weight||0, e:a.e, p:a.p, attempted:a.ids.size, pct:dashPct(a.e,a.p)};
+  });
+  // weakest weighted domain: largest gap-to-perfect x exam weight (unattempted domains count as 0%)
+  let focus=null;
+  domains.forEach(x=>{ const gap=(100-(x.pct==null?0:x.pct))*x.weight; if (!focus || gap>focus.gap) focus=Object.assign({gap}, x); });
+  const attemptedDoms=domains.filter(x=>x.pct!=null);
+  let weakest=null;
+  attemptedDoms.forEach(x=>{ if (!weakest || x.pct<weakest.pct) weakest=x; });
+
+  // objectives
+  let objs=[];
+  try {
+    const W=weakSpotData();
+    objs=W.ranked.concat(W.low).map(r=>({o:r.o, n:r.n, pct:r.pct, d:+String(r.o).split('.')[0], tr:r.tr}));
+  } catch(e){ objs=[]; }
+
+  // heatmap: 8 weeks, Sunday-start columns
+  const weeks=8;
+  const start=dashAddDays(today, -today.getDay() - 7*(weeks-1));
+  const heat=[];
+  for (let i=0;i<weeks*7;i++){
+    const day=dashAddDays(start,i); const k=dashDayKey(day);
+    heat.push({date:day, key:k, n:byDay[k]||0, future:day>today, today:k===dashDayKey(today)});
+  }
+
+  // trend: last 12 scored sessions, chronological
+  const trend=scored.slice(-12).map(h=>({scaled:Math.round(+h.scaled), when:dashWhen(h), mode:h.mode||''}));
+
+  // formats
+  const fmtTotal={single:ALL.filter(q=>q.type==='single').length, multi:ALL.filter(q=>q.type==='multi').length, pbq:ALL.filter(q=>q.type==='pbq').length, hard:hardIds.size};
+
+  // Log Reading Lab
+  const drills=logLabAllDrills();
+  const llPart=(list)=>{ let att=0, ok=0, tot=0, mastered=0, missed=0;
+    list.forEach(d=>{ const a=(logLabStore.attempts||{})[d.id]; if (a && +a.total>0){ att++; ok+=+a.ok||0; tot+=+a.total||0; }
+      if (logLabStore.mastered && logLabStore.mastered[d.id]) mastered++;
+      if (logLabStore.missed && logLabStore.missed[d.id]) missed++; });
+    return {att, n:list.length, ok, tot, pct: tot? ok/tot*100 : null, mastered, missed}; };
+  const ll={all:llPart(drills), triage:llPart(drills.filter(d=>d.mode==='triage')), deep:llPart(drills.filter(d=>d.mode==='deep')), missedNow:drills.filter(d=>logLabStore.missed && logLabStore.missed[d.id]).length};
+
+  // Tool Drill
+  let tRight=0, tWrong=0, tSeen=0;
+  Object.keys((toolStore&&toolStore.stats)||{}).forEach(k=>{ const s=toolStore.stats[k]; const r=+s.right||0, w=+s.wrong||0; tRight+=r; tWrong+=w; if (r+w) tSeen++; });
+  let tTotal=0; try { tTotal=toolUniverse({officialOnly:false}).length; } catch(e){ tTotal=0; }
+  const tools={seen:tSeen, total:tTotal, right:tRight, wrong:tWrong, pct:(tRight+tWrong)? tRight/(tRight+tWrong)*100 : null};
+
+  // Scenario Drill
+  let sPlays=0, sRight=0, sWrong=0, sTried=0;
+  Object.keys((scenStore&&scenStore.stats)||{}).forEach(id=>{ const s=scenStore.stats[id]; sPlays+=+s.plays||0; sRight+=+s.right||0; sWrong+=+s.wrong||0; if ((+s.plays||0)>0) sTried++; });
+  const scenS={tried:sTried, total:SCEN_DATA.length, plays:sPlays, right:sRight, wrong:sWrong, pct:(sRight+sWrong)? sRight/(sRight+sWrong)*100 : null};
+
+  return {sessions:hist.length, readiness, last5N:last5.length, streak, active30, seen:seen.size, bank:ALL.length,
+    totalSec, pace, avgSession, peak, domains, focus, weakest, objs, heat, trend, fmt, fmtTotal, ll, tools, scen:scenS, totalQ};
+}
+function dashStripHtml(D){
+  const r=D.readiness;
+  const f=D.focus;
+  const focusVal = (f && D.sessions) ? 'D'+f.d+(f.pct==null?'':' · '+Math.round(f.pct)+'%') : '—';
+  const focusSub = (f && D.sessions) ? esc(DASH_DOM_SHORT[f.d])+' · '+f.weight+'% exam weight' : 'Finish a session to see this';
+  return '<div class="card dash-strip" id="dashStrip">'
+    + '<div class="dash-strip-hd"><h3>Study readiness</h3><button type="button" class="btn primary" id="dashStripOpen">Open Dashboard</button></div>'
+    + '<div class="dash-strip-grid">'
+    + '<div class="dash-metric '+(r==null?'':(r>=PASS_SCORE?'pass':'fail'))+'" id="dashStripReadiness"><span class="lbl">Rolling readiness</span><b>'+(r==null?'—':r)+' <small style="font-size:12px;font-weight:600;color:var(--muted)">/ 900</small></b><span class="sub">'+(r==null?'No sessions yet':'Last '+D.last5N+' session'+(D.last5N===1?'':'s')+' · pass '+PASS_SCORE)+'</span></div>'
+    + '<div class="dash-metric" id="dashStripStreak"><span class="lbl">Study streak</span><b>'+D.streak+' day'+(D.streak===1?'':'s')+'</b><span class="sub">'+D.active30+' active day'+(D.active30===1?'':'s')+' in last 30</span></div>'
+    + '<div class="dash-metric" id="dashStripCoverage"><span class="lbl">Bank coverage</span><b>'+(D.seen/D.bank*100).toFixed(1)+'%</b><span class="sub">'+D.seen+' / '+D.bank.toLocaleString('en-US')+' seen</span></div>'
+    + '<div class="dash-metric focus" id="dashStripFocus"><span class="lbl">Top focus domain</span><b>'+focusVal+'</b><span class="sub">'+focusSub+'</span></div>'
+    + '</div></div>';
+}
+function dashTrendSvg(trend){
+  if (trend.length<2) return '<div class="dash-empty" id="dashTrendEmpty">Not enough sessions yet. Finish at least 2 sessions to see your score trend against the 750 pass target.</div>';
+  const W=600,H=240,L=40,R=14,T=16,B=34;
+  const vals=trend.map(t=>t.scaled).concat([PASS_SCORE]);
+  let lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+  lo=Math.max(100, Math.floor((lo-40)/50)*50); hi=Math.min(900, Math.ceil((hi+40)/50)*50);
+  if (hi-lo<100) hi=Math.min(900, lo+100);
+  const x=i=> L + (trend.length===1?0:(i/(trend.length-1))*(W-L-R));
+  const y=v=> T + (1-(v-lo)/(hi-lo))*(H-T-B);
+  let s='<svg class="dash-chart" id="dashTrendSvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scaled score over the last '+trend.length+' sessions, pass target '+PASS_SCORE+'">';
+  const ticks=4;
+  for (let i=0;i<=ticks;i++){ const v=lo+(hi-lo)*i/ticks; const yy=y(v);
+    s+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'"/>';
+    s+='<text x="'+(L-6)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end">'+Math.round(v)+'</text>'; }
+  const yp=y(PASS_SCORE);
+  s+='<line class="passline" x1="'+L+'" x2="'+(W-R)+'" y1="'+yp.toFixed(1)+'" y2="'+yp.toFixed(1)+'"/>';
+  s+='<text class="passlbl" x="'+(W-R)+'" y="'+(yp-5).toFixed(1)+'" text-anchor="end">Pass '+PASS_SCORE+'</text>';
+  s+='<polyline class="trend" points="'+trend.map((t,i)=>x(i).toFixed(1)+','+y(t.scaled).toFixed(1)).join(' ')+'"/>';
+  trend.forEach((t,i)=>{
+    const lbl=t.when?dashShortDate(t.when):'';
+    s+='<circle class="dot '+(t.scaled>=PASS_SCORE?'pass':'fail')+'" cx="'+x(i).toFixed(1)+'" cy="'+y(t.scaled).toFixed(1)+'" r="4"><title>'+esc((lbl?lbl+' · ':'')+(t.mode?t.mode+' · ':'')+'scaled '+t.scaled)+'</title></circle>';
+    const show = trend.length<=6 || i===0 || i===trend.length-1 || i===Math.floor((trend.length-1)/2);
+    if (show && lbl) s+='<text x="'+x(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(i===0?'start':(i===trend.length-1?'end':'middle'))+'">'+esc(lbl)+'</text>';
+  });
+  return s+'</svg>';
+}
+function dashHeatHtml(heat){
+  const cells=heat.map(c=>{
+    const lvl = c.n<=0?0 : (c.n<10?1 : (c.n<20?2 : (c.n<35?3 : 4)));
+    const label=c.date.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric', year:'numeric'});
+    const title=c.future ? label : label+': '+c.n+' question'+(c.n===1?'':'s')+' answered';
+    return '<i class="'+(c.future?'future':'l'+lvl)+(c.today?' today':'')+'" title="'+esc(title)+'" data-day="'+c.key+'" data-n="'+c.n+'" aria-label="'+esc(title)+'"></i>';
+  }).join('');
+  const first=heat[0].date, last=heat[heat.length-1].date;
+  return '<div class="dash-heat" id="dashHeat" role="img" aria-label="Daily questions answered over the last 8 weeks">'+cells+'</div>'
+    + '<div class="dash-heat-legend"><span>'+esc(dashShortDate(first))+' – '+esc(dashShortDate(last))+'</span><span style="flex:1"></span><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>';
+}
+function dashDomainsHtml(D){
+  return D.domains.map(x=>{
+    const weak = D.weakest && D.weakest.d===x.d;
+    const lab = x.pct==null ? 'low' : wkLab(x.pct);
+    return '<div class="dash-dom'+(weak?' weakest':'')+'" data-domain="'+x.d+'">'
+      + '<div class="dash-dom-top"><b>D'+x.d+' · '+esc(x.name)+(weak?'<span class="dash-tag">Weakest</span>':'')+'</b><span class="pct">'+(x.pct==null?'—':Math.round(x.pct)+'%')+'</span></div>'
+      + '<div class="dash-dom-meta">'+x.weight+'% exam weight · '+x.attempted+' question'+(x.attempted===1?'':'s')+' attempted'+(x.p?' · '+wkFmt(x.e)+'/'+wkFmt(x.p)+' pts':'')+'</div>'
+      + '<div class="bar"><i class="'+lab+'" style="width:'+(x.pct==null?0:Math.min(100,x.pct)).toFixed(1)+'%"></i></div></div>';
+  }).join('');
+}
+function dashObjListsHtml(D){
+  const f=dashUi.filter;
+  const list=D.objs.filter(o=> f==='all' || String(o.d)===f);
+  if (!list.length) return '<p class="muted" id="dashObjEmpty" style="margin-top:10px">No objective data'+(f==='all'?'':' for D'+f)+' yet. Finish a practice session and your strengths and weaknesses will appear here.</p>';
+  const byStrong=list.slice().sort((a,b)=> b.pct-a.pct || b.n-a.n || String(a.o).localeCompare(String(b.o),undefined,{numeric:true}));
+  const strengths=byStrong.filter(o=>o.pct>=80).slice(0,4);
+  const sSet=new Set(strengths.map(o=>o.o));
+  const weaknesses=list.slice().sort(wkRank).filter(o=>o.pct<80 && !sSet.has(o.o)).slice(0,4);
+  const row=(o,weak)=>{
+    const L=wkLab(o.pct);
+    return '<div class="dash-obj '+L+'" data-obj="'+esc(o.o)+'"><span class="code">'+esc(o.o)+'</span>'
+      + '<div class="body"><div class="t">'+esc(dashObjLabel(o.o))+'</div><div class="m">D'+o.d+' · '+o.n+' attempt'+(o.n===1?'':'s')+' · '+WK_LABEL[L]+(o.n<3?' · low sample':'')+'</div></div>'
+      + '<span class="p">'+Math.round(o.pct)+'%</span>'
+      + (weak?'<button type="button" class="btn dash-drill" data-obj="'+esc(o.o)+'">Drill</button>':'')
+      + '</div>';
+  };
+  return '<div class="dash-sw" id="dashObjLists">'
+    + '<div><h4>Top weaknesses</h4>'+(weaknesses.length?weaknesses.map(o=>row(o,true)).join(''):'<p class="muted" style="font-size:13px">No objectives below 80% here. Nice work.</p>')+'</div>'
+    + '<div><h4>Top strengths</h4>'+(strengths.length?strengths.map(o=>row(o,false)).join(''):'<p class="muted" style="font-size:13px">No objectives at 80% or higher yet.</p>')+'</div>'
+    + '</div>';
+}
+function dashFormatsHtml(D){
+  const rows=[];
+  const bankRow=(name,key,note)=>{ const a=D.fmt[key]; const pct=dashPct(a.e,a.p); rows.push({name, note, progress:a.ids.size+' / '+D.fmtTotal[key]+' seen', pct}); };
+  bankRow('Single-Choice MCQs (A–F)','single','Main exam bank');
+  bankRow('Multi-Select','multi','Main exam bank · all-or-nothing');
+  bankRow('PBQs','pbq','Main exam bank · partial credit');
+  bankRow('Hard Log Bank (Q0837–Q1000)','hard','164 hard log-interpretation questions');
+  const ll=D.ll;
+  rows.push({name:'Log Reading Lab', note:'Triage '+ll.triage.att+'/'+ll.triage.n+' · Deep '+ll.deep.att+'/'+ll.deep.n+' · Missed now '+ll.missedNow+' · '+ll.all.mastered+' mastered',
+    progress:ll.all.att+' / '+ll.all.n+' drills tried', pct:ll.all.pct, attempts: ll.all.tot? ll.all.tot+' attempts' : ''});
+  rows.push({name:'Tool Drill', note:D.tools.right+' right · '+D.tools.wrong+' wrong', progress:D.tools.seen+(D.tools.total?' / '+D.tools.total:'')+' tools practiced', pct:D.tools.pct});
+  rows.push({name:'Scenario Drill', note:D.scen.plays+' play'+(D.scen.plays===1?'':'s')+' · '+D.scen.right+' steps right · '+D.scen.wrong+' wrong', progress:D.scen.tried+' / '+D.scen.total+' scenarios tried', pct:D.scen.pct});
+  return '<div class="dash-fmt" id="dashFormats">'+rows.map(r=>{
+    const st=dashStatus(r.pct);
+    return '<div class="dash-fmt-row"><div class="nm">'+esc(r.name)+'<small>'+esc(r.note)+'</small></div>'
+      + '<div class="pg"><span class="k">Progress: </span>'+esc(r.progress)+'</div>'
+      + '<div class="ac"><span class="k">Accuracy: </span>'+(r.pct==null?'—':Math.round(r.pct)+'%')+(r.attempts?' <span class="muted" style="font-size:12px">('+esc(r.attempts)+')</span>':'')+'<div class="bar"><i class="'+(r.pct==null?'low':wkLab(r.pct))+'" style="width:'+(r.pct==null?0:Math.min(100,r.pct)).toFixed(1)+'%"></i></div></div>'
+      + '<span class="dash-status st '+st.cls+'">'+st.label+'</span></div>';
+  }).join('')+'</div>';
+}
+function dashBackupHtml(){
+  const b=dashBackupStatus();
+  return '<div class="dash-backup '+(b.cls==='ok'?'':b.cls)+'" id="dashBackup"><div class="txt"><b>Backup:</b> <span id="dashBackupText">'+esc(b.text)+'</span><br><span class="muted" style="font-size:12px">Export JSON saves history, plan, notes, Tool Drill, Scenario Drill, and Log Reading Lab progress.</span></div><button type="button" class="btn primary" id="dashExportBtn">Export JSON</button></div>';
+}
+function renderStudyDashboard(){
+  const view=beginAuxView('Study Dashboard');
+  const D=dashData();
+  const r=D.readiness;
+  const peakTxt = D.peak ? dashWindowLabel(D.peak.start) : '—';
+  const card=el('<div class="card" id="studyDashboard">'
+    + '<div class="dash-head"><div><h2>Study Dashboard</h2><p class="muted" style="margin:0">Your readiness, study habits, strengths, and weaknesses across every practice mode. Everything is calculated from data saved on this device.</p></div>'
+    + '<button type="button" class="btn" id="dashHomeBtn">Back to Home</button></div>'
+    + dashBackupHtml()
+    + '<div class="dash-kpis" id="dashKpis">'
+    + '<div class="kpi" id="dashKpiReadiness"><b>'+(r==null?'—':r)+'</b><span class="muted">Rolling readiness (last '+D.last5N+' of 5)</span><small>Pass target '+PASS_SCORE+(r==null?'':(r>=PASS_SCORE?' · '+(r-PASS_SCORE)+' above':' · '+(PASS_SCORE-r)+' below'))+'</small></div>'
+    + '<div class="kpi" id="dashKpiStreak"><b>'+D.streak+' day'+(D.streak===1?'':'s')+'</b><span class="muted">Study streak</span><small>'+D.active30+' active day'+(D.active30===1?'':'s')+' in last 30</small></div>'
+    + '<div class="kpi" id="dashKpiCoverage"><b>'+(D.seen/D.bank*100).toFixed(1)+'%</b><span class="muted">Bank coverage</span><small>'+D.seen+' / '+D.bank.toLocaleString('en-US')+' questions seen</small></div>'
+    + '<div class="kpi" id="dashKpiSessions"><b>'+D.sessions+'</b><span class="muted">Total sessions</span><small>'+D.totalQ+' questions answered</small></div>'
+    + '<div class="kpi" id="dashKpiTime"><b>'+(D.totalSec?dashDur(D.totalSec):'—')+'</b><span class="muted">Total study time</span></div>'
+    + '<div class="kpi" id="dashKpiPace"><b>'+(D.pace==null?'—':Math.round(D.pace)+' sec/q')+'</b><span class="muted">Average pace</span><small>Exam budget ~116 sec/question</small></div>'
+    + '<div class="kpi" id="dashKpiSessionLen"><b>'+(D.avgSession==null?'—':dashDur(D.avgSession))+'</b><span class="muted">Average session length</span></div>'
+    + '<div class="kpi" id="dashKpiPeak"><b style="font-size:17px">'+esc(peakTxt)+'</b><span class="muted">Peak study window</span><small>Local time</small></div>'
+    + '</div></div>');
+  view.appendChild(card);
+
+  const two=el('<div class="dash-two"></div>');
+  two.appendChild(el('<div class="card" id="dashTrendCard"><h3 style="margin-top:0">Score trend</h3><p class="muted" style="margin:0;font-size:13px">Scaled score for your last '+Math.min(12,D.trend.length)+' scored session'+(D.trend.length===1?'':'s')+'. The dashed line is the 750 pass target.</p>'+dashTrendSvg(D.trend)+'</div>'));
+  two.appendChild(el('<div class="card" id="dashHeatCard"><h3 style="margin-top:0">Study activity</h3><p class="muted" style="margin:0;font-size:13px">Questions answered per day over the last 8 weeks. Darker means more questions. Tap or hover a day for details.</p>'+dashHeatHtml(D.heat)+'</div>'));
+  view.appendChild(two);
+
+  const sw=el('<div class="card" id="dashStrengths"><h3 style="margin-top:0">Strengths &amp; weaknesses</h3>'
+    + '<p class="muted" style="margin:0;font-size:13px">Domain accuracy compared with each domain\'s share of the CS0-004 exam, then your strongest and weakest objectives. Drill starts a 10-question study session on that objective, missed questions first.</p>'
+    + '<div id="dashDomains">'+dashDomainsHtml(D)+'</div>'
+    + '<div class="dash-tabs" id="dashTabs" role="tablist">'+[['all','All'],['1','D1'],['2','D2'],['3','D3'],['4','D4']].map(t=>'<button type="button" class="btn'+(dashUi.filter===t[0]?' active':'')+'" data-f="'+t[0]+'" role="tab">'+t[1]+'</button>').join('')+'</div>'
+    + '<div id="dashObjHost">'+dashObjListsHtml(D)+'</div></div>');
+  view.appendChild(sw);
+
+  view.appendChild(el('<div class="card" id="dashFormatsCard"><h3 style="margin-top:0">Performance by question format &amp; practice labs</h3>'
+    + '<p class="muted" style="margin:0;font-size:13px">Accuracy across the main exam bank formats and the separate practice labs.</p>'+dashFormatsHtml(D)+'</div>'));
+  view.appendChild(el('<div class="toolbar"><button type="button" class="btn" id="dashHomeBtn2">Back to Home</button><button type="button" class="btn" id="dashWeakBtn">My weak spots</button></div>'));
+
+  $('#dashHomeBtn').onclick=goHome;
+  $('#dashHomeBtn2').onclick=goHome;
+  $('#dashWeakBtn').onclick=()=>renderWeakSpots();
+  const bindExport=()=>{ const b=$('#dashExportBtn'); if (!b) return; b.onclick=()=>{ exportProgressJson(); const host=$('#dashBackup'); if (host) host.outerHTML=dashBackupHtml(); bindExport(); }; };
+  bindExport();
+  const bindDrills=()=>{ view.querySelectorAll('.dash-drill').forEach(b=>{ b.onclick=()=>startObjectiveDrill(b.dataset.obj); }); };
+  bindDrills();
+  view.querySelectorAll('#dashTabs .btn').forEach(b=>{
+    b.onclick=()=>{
+      dashUi.filter=b.dataset.f;
+      view.querySelectorAll('#dashTabs .btn').forEach(x=>x.classList.toggle('active', x===b));
+      $('#dashObjHost').innerHTML=dashObjListsHtml(D);
+      bindDrills();
+    };
+  });
+}
 
 renderHome();
 </script>
